@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Section 1 – Data Entry</title>
+<link href="https://fonts.googleapis.com/css2?family=Calibri:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #e8e8e8;
+    font-family: 'Calibri', 'Source Sans 3', Georgia, serif;
+    font-size: 11pt;
+    color: #000;
+    padding: 30px 20px;
+  }
+
+  .page {
+    background: #fff;
+    width: 794px;
+    min-height: 1123px;
+    margin: 0 auto;
+    padding: 72px 72px 72px 72px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    position: relative;
+  }
+
+  .nav-list {
+    list-style: none;
+    margin-bottom: 22px;
+  }
+  .nav-list li {
+    padding: 2px 0 2px 0;
+    position: relative;
+    font-size: 10.5pt;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: 700;
+    color: #1f3864;
+    cursor: default;
+  }
+  .nav-list li.active { font-weight: 700; }
+
+  .section-heading {
+    font-size: 10.5pt;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 10px;
+    margin-top: 18px;
+    position: relative;
+  }
+  .section-heading::before { content: ''; }
+
+  p.doc-para {
+    font-size: 10.5pt;
+    line-height: 1.5;
+    margin-bottom: 8px;
+    color: #000;
+  }
+
+  .field {
+    display: inline-block;
+    min-width: 80px;
+    border: none;
+    border-bottom: 1.5px solid #7030A0;
+    background: transparent;
+    color: #7030A0;
+    font-family: inherit;
+    font-size: inherit;
+    padding: 0 2px 1px 2px;
+    outline: none;
+    vertical-align: baseline;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .field:focus {
+    border-bottom-color: #4a007a;
+    background: #f9f2ff;
+    border-radius: 2px;
+  }
+  .field::placeholder { color: #b896d4; font-style: italic; }
+
+  .field-block {
+    display: block;
+    width: 100%;
+    border: none;
+    border-bottom: 1.5px solid #7030A0;
+    background: transparent;
+    color: #7030A0;
+    font-family: inherit;
+    font-size: inherit;
+    padding: 2px 2px 2px 2px;
+    outline: none;
+    resize: none;
+    overflow: hidden;
+    line-height: 1.5;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .field-block:focus {
+    border-bottom-color: #4a007a;
+    background: #f9f2ff;
+    border-radius: 2px;
+  }
+  .field-block::placeholder { color: #b896d4; font-style: italic; }
+
+  .design-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10pt;
+    margin: 10px 0 14px 0;
+  }
+  .design-table td {
+    border: 1px solid #aaa;
+    padding: 4px 7px;
+    vertical-align: top;
+    line-height: 1.4;
+  }
+  .design-table td.label {
+    font-weight: 700;
+    white-space: normal;
+    width: 15%;
+    color: #000;
+  }
+  .design-table td.value {
+    width: 35%;
+    color: #000;
+  }
+  .design-table td.value .field { width: 100%; min-width: 40px; }
+
+  .inline-label { font-weight: 700; }
+
+  .placeholder-block {
+    border: 1px dashed #aaa;
+    background: #f8f8f8;
+    padding: 16px;
+    min-height: 80px;
+    font-style: italic;
+    color: #888;
+    font-size: 10pt;
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 28px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 7px 22px;
+    border: none;
+    border-radius: 3px;
+    font-size: 10pt;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-primary { background: #1f3864; color: #fff; }
+  .btn-primary:hover { background: #162a4e; }
+  .btn-secondary { background: #eee; color: #333; border: 1px solid #ccc; }
+  .btn-secondary:hover { background: #ddd; }
+
+  .field-wrap { display: inline-block; position: relative; }
+  .field-wrap:hover .field-id { display: block; }
+  .field-id {
+    display: none;
+    position: absolute;
+    top: -18px;
+    left: 0;
+    background: #333;
+    color: #fff;
+    font-size: 8pt;
+    padding: 1px 5px;
+    border-radius: 2px;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .age-range { display: inline-flex; align-items: baseline; gap: 4px; }
+
+  .status-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: #1f3864;
+    color: #fff;
+    font-size: 9pt;
+    padding: 5px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+  }
+  .status-bar span { opacity: 0.8; }
+  #save-status { font-weight: 600; opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="page" id="doc-page">
+
+  <ul class="nav-list">
+    <li>1.&nbsp;&nbsp;Protocol Summary</li>
+    <li>1.1&nbsp;&nbsp;Protocol Synopsis</li>
+    <li class="active">1.1.1&nbsp;&nbsp;Primary and Secondary Objectives and Estimands</li>
+  </ul>
+
+  <!-- field_01: full objectives block -->
+  <div class="field-wrap" style="display:block;margin-bottom:10px;">
+    <span class="field-id">field_01_C218839</span>
+    <textarea class="field-block" id="field_01_C218839" rows="5"
+      placeholder="The primary objective of this study is to see if Inhaled Exoticillin achieves similar or better results compared to intramuscular Exoticillin when treating Bronchitis in Japanese Patients who also have Iatrogenic Diabetes Mellitus. The secondary objective is to evaluate the cost differences in treatment.
+
+Evaluation will be by recording the average days to recovery, the total combined cost of medication and cost of hospital stay."
+      title="field_01_C218839" oninput="autoResize(this)"></textarea>
+  </div>
+
+  <div class="section-heading">1.1.2&nbsp;&nbsp;Overall Design</div>
+  <p class="doc-para">Key aspects of the trial design are summarised below.</p>
+
+  <table class="design-table">
+    <tr>
+      <td class="label">Intervention:</td>
+      <td class="value">
+        <div class="field-wrap" style="display:block"><span class="field-id">field_02_C218675</span>
+          <textarea class="field-block" id="field_02_C218675" rows="2" placeholder="https://exemplarSponsor.com/sponsor-identifier | EX2015/03 exoticillin 100micrograms/dose dry powder inhaler" title="field_02_C218675" oninput="autoResize(this)"></textarea>
+        </div>
+      </td>
+      <td class="label">Population Type:</td>
+      <td class="value">
+        <span class="field-wrap" style="display:block"><span class="field-id">field_03_C218703</span>
+          <input class="field" id="field_03_C218703" style="width:100%" placeholder="With Disease (C218503)" title="field_03_C218703">
+        </span>
+      </td>
+    </tr>
+    <tr>
+      <td class="label">Intervention Model:</td>
+      <td class="value">
+        <span class="field-wrap" style="display:block"><span class="field-id">field_04_C98746</span>
+          <input class="field" id="field_04_C98746" style="width:100%" placeholder="Parallel Group (C82639)" title="field_04_C98746">
+        </span>
+      </td>
+      <td class="label">Population Diagnosis or Condition:</td>
+      <td class="value">
+        <span class="field-wrap" style="display:block"><span class="field-id">field_05_C112038</span>
+          <input class="field" id="field_05_C112038" style="width:100%" placeholder="Bronchitis (disorder) (http://snomed.info/sct | 32398004)" title="field_05_C112038">
+        </span>
+      </td>
+    </tr>
+    <tr>
+      <td class="label">Control Type:</td>
+      <td class="value">
+        <span class="field-wrap" style="display:block"><span class="field-id">field_06_C49647</span>
+          <input class="field" id="field_06_C49647" style="width:100%" placeholder="Different Dose or Regimen (C218505)" title="field_06_C49647">
+        </span>
+      </td>
+      <td class="label">Population Age:</td>
+      <td class="value">
+        <span class="age-range">
+          <span class="field-wrap"><span class="field-id">field_07_C49693</span><input class="field" id="field_07_C49693" style="min-width:36px;width:48px" placeholder="18" title="field_07_C49693"></span>
+          years –
+          <span class="field-wrap"><span class="field-id">field_08_C49694</span><input class="field" id="field_08_C49694" style="min-width:36px;width:48px" placeholder="55" title="field_08_C49694"></span>
+          years
+        </span>
+      </td>
+    </tr>
+    <tr>
+      <td class="label">Control Description:</td>
+      <td class="value">
+        <div class="field-wrap" style="display:block"><span class="field-id">field_09_C97054</span>
+          <textarea class="field-block" id="field_09_C97054" rows="2" placeholder="https://exemplarSponsor.com/sponsor-identifier | EX2010/12 exoticillin 10micrograms/1.5ml intramuscular injection" title="field_09_C97054" oninput="autoResize(this)"></textarea>
+        </div>
+      </td>
+      <td class="label">Site Distribution:</td>
+      <td class="value">
+        <span class="field-wrap" style="display:block"><span class="field-id">field_10_C218704</span>
+          <input class="field" id="field_10_C218704" style="width:100%" placeholder="Multicentre (C217005)" title="field_10_C218704">
+        </span>
+      </td>
+    </tr>
+    <tr>
+      <td class="label"></td>
+      <td class="value"></td>
+      <td class="label">Geographic Scope:</td>
+      <td class="value">
+        <span class="field-wrap" style="display:block"><span class="field-id">field_11_C218705</span>
+          <input class="field" id="field_11_C218705" style="width:100%" placeholder="Multiple Countries (C217007)" title="field_11_C218705">
+        </span>
+      </td>
+    </tr>
+    <tr>
+      <td class="label">Intervention Assignment Method:</td>
+      <td class="value">
+        <span class="field-wrap" style="display:block"><span class="field-id">field_12_C218475</span>
+          <input class="field" id="field_12_C218475" style="width:100%" placeholder="Randomisation (C25196) block randomisation" title="field_12_C218475">
+        </span>
+      </td>
+      <td class="label">Master Protocol:</td>
+      <td class="value">
+        <span class="field-wrap" style="display:block"><span class="field-id">field_13_C218707</span>
+          <input class="field" id="field_13_C218707" style="width:100%" placeholder="No (C49487)" title="field_13_C218707">
+        </span>
+      </td>
+    </tr>
+    <tr>
+      <td class="label">Stratification:</td>
+      <td class="value">
+        <span class="field-wrap" style="display:block"><span class="field-id">field_14_C223136</span>
+          <input class="field" id="field_14_C223136" style="width:100%" placeholder="Yes (C49488)" title="field_14_C223136">
+        </span>
+      </td>
+      <td class="label"></td>
+      <td class="value"></td>
+    </tr>
+    <tr>
+      <td class="label">Drug/Device Combination Product Indicator:</td>
+      <td class="value">
+        <span class="field-wrap" style="display:block"><span class="field-id">field_15_C2187078</span>
+          <input class="field" id="field_15_C2187078" style="width:100%" placeholder="Yes (C49488)" title="field_15_C2187078">
+        </span>
+      </td>
+      <td class="label">Adaptive Trial Design:</td>
+      <td class="value">
+        <span class="field-wrap" style="display:block"><span class="field-id">field_16_C2187076</span>
+          <input class="field" id="field_16_C2187076" style="width:100%" placeholder="No (C49487)" title="field_16_C2187076">
+        </span>
+      </td>
+    </tr>
+  </table>
+
+  <p class="doc-para">
+    <span class="inline-label">Number of Arms: </span>
+    <span class="field-wrap"><span class="field-id">field_17_C98771</span><input class="field" id="field_17_C98771" style="width:48px" placeholder="2" title="field_17_C98771"></span>
+  </p>
+
+  <p class="doc-para">
+    <span class="inline-label">Trial Blind Schema</span>:&nbsp;
+    <span class="field-wrap"><span class="field-id">field_18_C49658</span><input class="field" id="field_18_C49658" style="min-width:200px" placeholder="Observer Blind (C187674)" title="field_18_C49658"></span>
+  </p>
+
+  <p class="doc-para">
+    <span class="inline-label">Blinded Roles</span>: The following roles indicated will not be made aware of the treatment group
+    assignment during the trial:&nbsp;
+    <span class="field-wrap"><span class="field-id">field_19_C218709</span><input class="field" id="field_19_C218709" style="min-width:280px" placeholder="Participant (C142710)  Care Provider (C17445)" title="field_19_C218709"></span>
+  </p>
+
+  <p class="doc-para">
+    <span class="inline-label">Number of Participants</span>: A
+    <span class="field-wrap"><span class="field-id">field_20_C218710</span><input class="field" id="field_20_C218710" style="min-width:120px" placeholder="Target (new code)" title="field_20_C218710"></span>
+    of
+    <span class="field-wrap"><span class="field-id">field_21_C49692</span><input class="field" id="field_21_C49692" style="width:52px" placeholder="200" title="field_21_C49692"></span>
+    participants will be
+    <span class="field-wrap"><span class="field-id">field_22_C218711</span><input class="field" id="field_22_C218711" style="min-width:260px" placeholder="[randomly assigned to trial intervention/enrolled]" title="field_22_C218711"></span>.
+  </p>
+
+  <p class="doc-para">
+    <span class="inline-label">Duration</span>: Total planned duration of trial <em>intervention</em> for each participant:&nbsp;
+    <span class="field-wrap"><span class="field-id">field_23_C218712</span><input class="field" id="field_23_C218712" style="min-width:220px" placeholder="Will depend on response to treatment" title="field_23_C218712"></span>
+  </p>
+
+  <p class="doc-para">
+    Total planned duration of trial <em>participation</em> for each participant:&nbsp;
+    <span class="field-wrap"><span class="field-id">field_24_C218715</span><input class="field" id="field_24_C218715" style="min-width:100px" placeholder="3 months" title="field_24_C218715"></span>.
+  </p>
+
+  <p class="doc-para"><span class="inline-label">Committees</span>:</p>
+
+  <p class="doc-para">
+    Independent Committees:&nbsp;
+    <span class="field-wrap"><span class="field-id">field_25_C218718</span><input class="field" id="field_25_C218718" style="min-width:320px" placeholder="Independent Data Monitoring Committee (C142578)  Other (C17649)" title="field_25_C218718"></span>.
+  </p>
+
+  <p class="doc-para">
+    Other Committees:&nbsp;
+    <span class="field-wrap"><span class="field-id">field_26_C218719</span><input class="field" id="field_26_C218719" style="min-width:200px" placeholder="Exemplar Monitoring Board" title="field_26_C218719"></span>.
+  </p>
+
+  <div class="section-heading">1.2&nbsp;&nbsp;Trial Schema</div>
+  <div class="placeholder-block">[Trial schema diagram / placeholder text goes here]</div>
+
+  <div class="section-heading">1.3&nbsp;&nbsp;Schedule of Activities</div>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="clearFields()">Clear All</button>
+    <button class="btn btn-secondary" onclick="fillWithSample()" title="Populate all fields with the sample/prompt text">Fill with Sample Data</button>
+    <button class="btn btn-secondary" onclick="openImport()" title="Load a previously saved JSON file back into the form">⬆ Load from File</button>
+    <button class="btn btn-secondary" onclick="openExport()" title="Export current data to a file">⬇ Save to File…</button>
+    <button class="btn btn-primary" onclick="saveData()">Save to Browser</button>
+  </div>
+
+</div>
+
+<!-- Export modal -->
+<div id="export-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:200;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:6px;padding:28px 32px;width:380px;box-shadow:0 8px 40px rgba(0,0,0,0.25);font-family:'Calibri','Source Sans 3',Georgia,serif;">
+    <h2 style="font-size:13pt;font-weight:700;color:#1f3864;margin-bottom:16px;">Save Data to File</h2>
+
+    <label style="display:block;font-size:10pt;font-weight:700;margin-bottom:6px;">File name</label>
+    <input id="export-filename" type="text" value="section1_data"
+      style="width:100%;border:1px solid #aaa;border-radius:3px;padding:6px 8px;font-family:inherit;font-size:10pt;margin-bottom:14px;outline:none;">
+
+    <label style="display:block;font-size:10pt;font-weight:700;margin-bottom:8px;">Format</label>
+    <div style="display:flex;gap:10px;margin-bottom:20px;">
+      <label style="display:flex;align-items:center;gap:6px;font-size:10pt;cursor:pointer;">
+        <input type="radio" name="export-fmt" value="json" checked> JSON
+      </label>
+      <label style="display:flex;align-items:center;gap:6px;font-size:10pt;cursor:pointer;">
+        <input type="radio" name="export-fmt" value="csv"> CSV
+      </label>
+      <label style="display:flex;align-items:center;gap:6px;font-size:10pt;cursor:pointer;">
+        <input type="radio" name="export-fmt" value="txt"> Plain Text
+      </label>
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;gap:10px;">
+      <button class="btn btn-secondary" onclick="closeExport()">Cancel</button>
+      <button class="btn btn-primary" onclick="doExport()">Download</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hidden file input for import -->
+<input type="file" id="import-file-input" accept=".json" style="display:none" onchange="doImport(event)">
+
+<div class="status-bar">
+  <span>Section 1 – Data Entry Form &nbsp;|&nbsp; Hover a field to see its ID &nbsp;|&nbsp; Purple fields = data entry</span>
+  <span id="save-status"></span>
+</div>
+
+<script>
+  function autoResize(el) {
+    el.style.height = 'auto';
+    el.style.height = el.scrollHeight + 'px';
+  }
+
+  function collectData() {
+    const data = {};
+    document.querySelectorAll('[id^="field_"]').forEach(el => {
+      data[el.id] = el.value;
+    });
+    return data;
+  }
+
+  function saveData() {
+    const data = collectData();
+    localStorage.setItem('section1_data', JSON.stringify(data));
+    const status = document.getElementById('save-status');
+    status.textContent = '✓ Saved ' + new Date().toLocaleTimeString();
+    setTimeout(() => { status.textContent = ''; }, 3000);
+  }
+
+  function loadData() {
+    const raw = localStorage.getItem('section1_data');
+    if (!raw) return;
+    try {
+      const data = JSON.parse(raw);
+      Object.entries(data).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.value = val;
+          if (el.tagName === 'TEXTAREA') autoResize(el);
+        }
+      });
+    } catch(e) {}
+  }
+
+  function clearFields() {
+    if (!confirm('Clear all entered data?')) return;
+    document.querySelectorAll('[id^="field_"]').forEach(el => { el.value = ''; });
+    localStorage.removeItem('section1_data');
+  }
+
+  function fillWithSample() {
+    document.querySelectorAll('[id^="field_"]').forEach(el => {
+      if (el.placeholder) {
+        el.value = el.placeholder;
+        if (el.tagName === 'TEXTAREA') autoResize(el);
+      }
+    });
+    saveData();
+  }
+
+  function openExport() {
+    const modal = document.getElementById('export-modal');
+    modal.style.display = 'flex';
+    const ts = new Date().toISOString().slice(0,10);
+    document.getElementById('export-filename').value = 'section1_data_' + ts;
+    document.getElementById('export-filename').focus();
+  }
+  function closeExport() {
+    document.getElementById('export-modal').style.display = 'none';
+  }
+  function doExport() {
+    const data = collectData();
+    const fmt = document.querySelector('input[name="export-fmt"]:checked').value;
+    let content, mime, ext;
+    const filename = (document.getElementById('export-filename').value.trim() || 'section1_data');
+
+    if (fmt === 'json') {
+      content = JSON.stringify(data, null, 2);
+      mime = 'application/json';
+      ext = '.json';
+    } else if (fmt === 'csv') {
+      const rows = [['field_id', 'value']];
+      Object.entries(data).forEach(([k, v]) => {
+        rows.push([k, '"' + v.replace(/"/g, '""') + '"']);
+      });
+      content = rows.map(r => r.join(',')).join('\n');
+      mime = 'text/csv';
+      ext = '.csv';
+    } else {
+      content = Object.entries(data).map(([k, v]) => k + ': ' + v).join('\n');
+      mime = 'text/plain';
+      ext = '.txt';
+    }
+
+    const encoded = 'data:' + mime + ';charset=utf-8,' + encodeURIComponent(content);
+    const a = document.createElement('a');
+    a.href = encoded;
+    a.download = filename + ext;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    closeExport();
+
+    const status = document.getElementById('save-status');
+    status.textContent = '⬇ Downloaded ' + filename + ext;
+    setTimeout(() => { status.textContent = ''; }, 4000);
+  }
+  document.getElementById('export-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeExport();
+  });
+
+  function openImport() {
+    document.getElementById('import-file-input').value = '';
+    document.getElementById('import-file-input').click();
+  }
+  function doImport(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      try {
+        const data = JSON.parse(ev.target.result);
+        Object.entries(data).forEach(([id, val]) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.value = val;
+            if (el.tagName === 'TEXTAREA') autoResize(el);
+          }
+        });
+        saveData();
+        const status = document.getElementById('save-status');
+        status.textContent = '⬆ Loaded from ' + file.name;
+        setTimeout(() => { status.textContent = ''; }, 4000);
+      } catch(err) {
+        alert('Could not read file. Please use a JSON file previously exported from this form.');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  document.addEventListener('input', (e) => {
+    if (e.target.id && e.target.id.startsWith('field_')) saveData();
+  });
+
+  loadData();
+</script>
+</body>
+</html>

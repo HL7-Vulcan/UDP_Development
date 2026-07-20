@@ -1,0 +1,784 @@
+/// url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureMap/M11ToFHIR"
+/// name = "M11ToFHIR"
+/// title = "M11 to FHIR R6 Mapping"
+/// status = "draft"
+/// description = "Maps ICH M11 Clinical Study Protocol data elements to FHIR R6 resources (primarily ResearchStudy, with linked Organization, Practitioner, and MedicinalProductDefinition)."
+
+// ============================================================
+// Canonical extension URLs (M11 IG)
+// ============================================================
+// $m11-research-study        = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-research-study"
+// $m11-protocol-amendment    = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-protocol-amendment"
+// $m11-approval              = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-approval"
+// $m11-amendment-scope-impact= "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-amendment-scope-impact"
+// $m11-confidentiality       = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-confidentiality-statement"
+
+// ============================================================
+// FIX NOTES (v2)
+// ============================================================
+// FIX 1  identifier.system — all ResearchStudy.identifier and
+//        MedicinalProductDefinition.identifier rules now read
+//        a paired source field (e.g. src.sponsorProtocolIdentifierSystem)
+//        that carries the registry/sponsor namespace URI.
+//
+// FIX 2  Site Identifier — mapped to a proper FHIR Identifier
+//        using two source fields: siteIdentifierSystem + siteIdentifierValue.
+//
+// FIX 3  Address fields — all six address rules (Organization ×3,
+//        Practitioner ×3) now populate individual Address sub-elements
+//        (line, city, state, postalCode, country) from corresponding
+//        source sub-fields rather than casting the whole address as a string.
+//
+// FIX 4  Amendment details grouping — Description of Change, Brief
+//        Rationale, and Section/Name are now mapped together inside a
+//        single shared 'details' extension block via group
+//        M11AmendmentDetailsToExtension, avoiding three separate
+//        details slices on the same extension.
+
+map "http://hl7.org/fhir/uv/clinical-study-protocol/StructureMap/M11ToFHIR" = "M11ToFHIR"
+
+uses "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/M11Protocol"   alias M11Protocol              as source
+uses "http://hl7.org/fhir/StructureDefinition/ResearchStudy"                             alias ResearchStudy             as target
+uses "http://hl7.org/fhir/StructureDefinition/Organization"                              alias Organization              as target
+uses "http://hl7.org/fhir/StructureDefinition/Practitioner"                              alias Practitioner              as target
+uses "http://hl7.org/fhir/StructureDefinition/MedicinalProductDefinition"                alias MedicinalProductDefinition as target
+
+
+// ============================================================
+// MAIN GROUP: M11 → ResearchStudy
+// ============================================================
+
+group M11ToResearchStudy(
+    source src : M11Protocol,
+    target tgt : ResearchStudy
+) {
+
+  // ----------------------------------------------------------
+  // Simple scalar fields
+  // ----------------------------------------------------------
+
+  // Sponsor Confidentiality Statement
+  src.sponsorConfidentialityStatement as s ->
+    tgt.extension as ext,
+    ext.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-confidentiality-statement",
+    ext.value = cast(s, 'string')
+    "SponsorConfidentialityStatement";
+
+  // Full Title
+  src.fullTitle as s -> tgt.title = s "FullTitle";
+
+  // Trial Acronym → label (type C207646 Study Acronym)
+  src.trialAcronym as s ->
+    tgt.label as lbl,
+    lbl.type as t,
+    t.coding as c,
+    c.system = "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+    c.code   = "C207646",
+    c.display = "Study Acronym",
+    lbl.value = s
+    "TrialAcronym";
+
+  // Trial Short Title → label (type C207615 Brief Study Title)
+  src.trialShortTitle as s ->
+    tgt.label as lbl,
+    lbl.type as t,
+    t.coding as c,
+    c.system  = "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+    c.code    = "C207615",
+    c.display = "Brief Study Title",
+    lbl.value = s
+    "TrialShortTitle";
+
+  // Version Number
+  src.versionNumber as s -> tgt.version = s "VersionNumber";
+
+  // Trial Phase
+  src.trialPhase as s ->
+    tgt.phase as p,
+    p.coding as c,
+    c.system  = "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+    c.code    = s
+    "TrialPhase";
+
+  // ----------------------------------------------------------
+  // FIX 1: ResearchStudy.identifier — each rule now also maps
+  //        identifier.system from a paired source field.
+  // ----------------------------------------------------------
+
+  // Sponsor Protocol Identifier (C132351)
+  // Source fields: sponsorProtocolIdentifier (value), sponsorProtocolIdentifierSystem (system URI)
+  src.sponsorProtocolIdentifier as s ->
+    tgt.identifier as id,
+    id.type as t,
+    t.coding as c,
+    c.system  = "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+    c.code    = "C132351",
+    c.display = "Sponsor Protocol Identifier",
+    id.value  = s
+    "SponsorProtocolIdentifier";
+  src.sponsorProtocolIdentifierSystem as sys ->
+    tgt.identifier as id,
+    id.system = sys
+    "SponsorProtocolIdentifierSystem";
+
+  // Amendment Identifier (C218477)
+  src.amendmentIdentifier as s ->
+    tgt.identifier as id,
+    id.type as t,
+    t.coding as c,
+    c.system  = "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+    c.code    = "C218477",
+    c.display = "Amendment Identifier",
+    id.value  = s
+    "AmendmentIdentifier";
+  src.amendmentIdentifierSystem as sys ->
+    tgt.identifier as id,
+    id.system = sys
+    "AmendmentIdentifierSystem";
+
+  // EU CT Number (C218684)
+  src.euCTNumber as s ->
+    tgt.identifier as id,
+    id.type as t,
+    t.coding as c,
+    c.system  = "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+    c.code    = "C218684",
+    c.display = "EU Clinical Trial Register Number",
+    id.value  = s
+    "EUCTNumber";
+  src.euCTNumberSystem as sys ->
+    tgt.identifier as id,
+    id.system = sys
+    "EUCTNumberSystem";
+
+  // FDA IND Number (C218685)
+  src.fdaINDNumber as s ->
+    tgt.identifier as id,
+    id.type as t,
+    t.coding as c,
+    c.system  = "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+    c.code    = "C218685",
+    c.display = "FDA IND Number",
+    id.value  = s
+    "FDAINDNumber";
+  src.fdaINDNumberSystem as sys ->
+    tgt.identifier as id,
+    id.system = sys
+    "FDAINDNumberSystem";
+
+  // IDE Number (C218686)
+  src.ideNumber as s ->
+    tgt.identifier as id,
+    id.type as t,
+    t.coding as c,
+    c.system  = "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+    c.code    = "C218686",
+    c.display = "IDE Number",
+    id.value  = s
+    "IDENumber";
+  src.ideNumberSystem as sys ->
+    tgt.identifier as id,
+    id.system = sys
+    "IDENumberSystem";
+
+  // jRCT Number (C218687)
+  src.jRCTNumber as s ->
+    tgt.identifier as id,
+    id.type as t,
+    t.coding as c,
+    c.system  = "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+    c.code    = "C218687",
+    c.display = "jRCT Number",
+    id.value  = s
+    "JRCTNumber";
+  src.jRCTNumberSystem as sys ->
+    tgt.identifier as id,
+    id.system = sys
+    "JRCTNumberSystem";
+
+  // NCT Number (C172240)
+  src.nctNumber as s ->
+    tgt.identifier as id,
+    id.type as t,
+    t.coding as c,
+    c.system  = "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+    c.code    = "C172240",
+    c.display = "NCT Number",
+    id.value  = s
+    "NCTNumber";
+  src.nctNumberSystem as sys ->
+    tgt.identifier as id,
+    id.system = sys
+    "NCTNumberSystem";
+
+  // NMPA IND Number (C218688)
+  src.nmpaINDNumber as s ->
+    tgt.identifier as id,
+    id.type as t,
+    t.coding as c,
+    c.system  = "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+    c.code    = "C218688",
+    c.display = "NMPA IND Number",
+    id.value  = s
+    "NMPAINDNumber";
+  src.nmpaINDNumberSystem as sys ->
+    tgt.identifier as id,
+    id.system = sys
+    "NMPAINDNumberSystem";
+
+  // WHO-UTN Number (C218689)
+  src.whoUTNNumber as s ->
+    tgt.identifier as id,
+    id.type as t,
+    t.coding as c,
+    c.system  = "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+    c.code    = "C218689",
+    c.display = "WHO/UTN Number",
+    id.value  = s
+    "WHOUTNNumber";
+  src.whoUTNNumberSystem as sys ->
+    tgt.identifier as id,
+    id.system = sys
+    "WHOUTNNumberSystem";
+
+  // Other Regulatory or Clinical Trial Identifier (C218690)
+  src.otherRegulatoryIdentifier as s ->
+    tgt.identifier as id,
+    id.type as t,
+    t.coding as c,
+    c.system  = "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+    c.code    = "C218690",
+    c.display = "Other Regulatory or Clinical Trial Identifier",
+    id.value  = s
+    "OtherRegulatoryIdentifier";
+  src.otherRegulatoryIdentifierSystem as sys ->
+    tgt.identifier as id,
+    id.system = sys
+    "OtherRegulatoryIdentifierSystem";
+
+  // ----------------------------------------------------------
+  // m11-research-study extension sub-elements
+  // ----------------------------------------------------------
+
+  // Original Protocol Indicator
+  src.originalProtocolIndicator as s ->
+    tgt.extension as ext,
+    ext.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-research-study",
+    ext.extension as inner,
+    inner.url   = "originalProtocol",
+    inner.value = s
+    "OriginalProtocolIndicator";
+
+  // Version Date
+  src.versionDate as s ->
+    tgt.extension as ext,
+    ext.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-research-study",
+    ext.extension as inner,
+    inner.url   = "versionDate",
+    inner.value = cast(s, 'date')
+    "VersionDate";
+
+  // Amendment Details
+  src.amendmentDetails as s ->
+    tgt.extension as ext,
+    ext.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-research-study",
+    ext.extension as inner,
+    inner.url   = "originalProtocol",
+    inner.value = s
+    "AmendmentDetails";
+
+  // ----------------------------------------------------------
+  // m11-approval extension sub-elements
+  // ----------------------------------------------------------
+
+  // Approval Date
+  src.approvalDate as s ->
+    tgt.extension as ext,
+    ext.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-approval",
+    ext.extension as inner,
+    inner.url   = "approvalDate",
+    inner.value = cast(s, 'date')
+    "ApprovalDate";
+
+  // Signature URL
+  src.signatureLocation as s ->
+    tgt.extension as ext,
+    ext.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-approval",
+    ext.extension as inner,
+    inner.url   = "signatureUrl",
+    inner.value = cast(s, 'url')
+    "SignatureUrl";
+
+  // Sponsor Signature
+  src.sponsorSignature as s ->
+    tgt.extension as ext,
+    ext.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-approval",
+    ext.extension as inner,
+    inner.url   = "signature",
+    inner.value = s
+    "SponsorSignature";
+
+  // Signature Method
+  src.signatureMethod as s ->
+    tgt.extension as ext,
+    ext.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-approval",
+    ext.extension as inner,
+    inner.url   = "signatureMethod",
+    inner.value = cast(s, 'string')
+    "SignatureMethod";
+
+  // ----------------------------------------------------------
+  // m11-protocol-amendment extension sub-elements
+  // (written onto the linked amendment ResearchStudy)
+  // ----------------------------------------------------------
+
+  // Amendment Scope
+  src.amendmentScope as s ->
+    tgt.extension as ext,
+    ext.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-protocol-amendment",
+    ext.extension as inner,
+    inner.url   = "scope",
+    inner.value = s
+    "AmendmentScope";
+
+  // Country Identifier
+  src.countryIdentifier as s ->
+    tgt.extension as ext,
+    ext.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-protocol-amendment",
+    ext.extension as inner,
+    inner.url   = "country",
+    inner.value = s
+    "CountryIdentifier";
+
+  // Region Identifier
+  src.regionIdentifier as s ->
+    tgt.extension as ext,
+    ext.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-protocol-amendment",
+    ext.extension as inner,
+    inner.url   = "region",
+    inner.value = s
+    "RegionIdentifier";
+
+  // FIX 2: Site Identifier — structured valueIdentifier with system + value
+  // Source fields: siteIdentifierSystem (URI), siteIdentifierValue (string)
+  src.siteIdentifierSystem as sys ->
+    tgt.extension as ext,
+    ext.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-protocol-amendment",
+    ext.extension as inner,
+    inner.url = "site",
+    inner.value as vi,
+    vi.system = sys
+    "SiteIdentifierSystem";
+  src.siteIdentifierValue as val ->
+    tgt.extension as ext,
+    ext.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-protocol-amendment",
+    ext.extension as inner,
+    inner.url = "site",
+    inner.value as vi,
+    vi.value = val
+    "SiteIdentifierValue";
+
+  // Primary Reason for Amendment
+  src.primaryReasonForAmendment as s ->
+    tgt.extension as ext,
+    ext.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-protocol-amendment",
+    ext.extension as inner,
+    inner.url   = "primaryReason",
+    inner.value = s
+    "PrimaryReasonForAmendment";
+
+  // Secondary Reason for Amendment
+  src.secondaryReasonForAmendment as s ->
+    tgt.extension as ext,
+    ext.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-protocol-amendment",
+    ext.extension as inner,
+    inner.url   = "secondaryReason",
+    inner.value = s
+    "SecondaryReasonForAmendment";
+
+  // Amendment Summary
+  src.amendmentSummary as s ->
+    tgt.extension as ext,
+    ext.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-protocol-amendment",
+    ext.extension as inner,
+    inner.url   = "summary",
+    inner.value = cast(s, 'string')
+    "AmendmentSummary";
+
+  // Substantial Impact Safety
+  src.substantialImpactSafety as s ->
+    tgt.extension as ext,
+    ext.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-protocol-amendment",
+    ext.extension as inner,
+    inner.url   = "substantialImpactSafety",
+    inner.value = s
+    "SubstantialImpactSafety";
+
+  // Substantial Impact Safety Comment
+  src.substantialImpactSafetyComment as s ->
+    tgt.extension as ext,
+    ext.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-protocol-amendment",
+    ext.extension as inner,
+    inner.url   = "substantialImpactSafetyComment",
+    inner.value = cast(s, 'string')
+    "SubstantialImpactSafetyComment";
+
+  // Substantial Impact Data (Reliability)
+  src.substantialImpactData as s ->
+    tgt.extension as ext,
+    ext.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-protocol-amendment",
+    ext.extension as inner,
+    inner.url   = "substantialImpactReliability",
+    inner.value = s
+    "SubstantialImpactReliability";
+
+  // Substantial Impact Data Comment
+  src.substantialImpactDataComment as s ->
+    tgt.extension as ext,
+    ext.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-protocol-amendment",
+    ext.extension as inner,
+    inner.url   = "substantialImpactReliabilityComment",
+    inner.value = cast(s, 'string')
+    "SubstantialImpactReliabilityComment";
+
+  // Current Amendment Enrollment
+  src.currentAmendmentEnrollment as s ->
+    tgt.extension as ext,
+    ext.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-protocol-amendment",
+    ext.extension as impact,
+    impact.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-amendment-scope-impact",
+    impact.extension as inner,
+    inner.url   = "number",
+    inner.value = cast(s, 'positiveInt')
+    "CurrentAmendmentEnrollment";
+
+  // Amendment Scope Enrollment Description
+  src.amendmentScopeEnrollmentDescription as s ->
+    tgt.extension as ext,
+    ext.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-protocol-amendment",
+    ext.extension as impact,
+    impact.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-amendment-scope-impact",
+    impact.extension as inner,
+    inner.url   = "scope",
+    inner.value = s
+    "AmendmentScopeEnrollmentDescription";
+
+  // FIX 4: Amendment details — delegate to dedicated group so that
+  //        detail, rationale and section share ONE details extension slice.
+  src -> tgt.extension as ext,
+    ext.url = "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-protocol-amendment",
+    ext.extension as details,
+    details.url = "details"
+    then M11AmendmentDetailsToExtension(src, details)
+    "AmendmentDetails";
+
+} // end group M11ToResearchStudy
+
+
+// ============================================================
+// FIX 4: Grouped amendment details sub-extension
+//        detail + rationale + section written into one slice.
+// ============================================================
+
+group M11AmendmentDetailsToExtension(
+    source src : M11Protocol,
+    target details : Extension
+) {
+  src.descriptionOfChange as s ->
+    details.extension as inner,
+    inner.url   = "detail",
+    inner.value = cast(s, 'string')
+    "ChangeDetail";
+
+  src.briefRationaleForChange as s ->
+    details.extension as inner,
+    inner.url   = "rationale",
+    inner.value = cast(s, 'string')
+    "ChangeRationale";
+
+  src.sectionNameOfChange as s ->
+    details.extension as inner,
+    inner.url   = "section",
+    inner.value = s
+    "ChangeSection";
+
+} // end group M11AmendmentDetailsToExtension
+
+
+// ============================================================
+// Linked resource: Organization
+// ============================================================
+
+group M11SponsorToOrganization(
+    source src : M11Protocol,
+    target tgt : Organization
+) {
+  // Sponsor Name
+  src.sponsorNameOrg as s -> tgt.name = s "SponsorNameOrg";
+
+  // FIX 3: Sponsor Legal Address — structured FHIR Address
+  // Source fields: sponsorAddressLine, sponsorAddressCity,
+  //                sponsorAddressPostalCode, sponsorAddressCountry
+  src.sponsorNameOrg -> tgt.contact as contact,
+    contact.purpose as p,
+    p.coding as c,
+    c.system  = "http://terminology.hl7.org/CodeSystem/contactentity-type",
+    c.code    = "ADMIN",
+    c.display = "Contact details for administrative enquiries."
+    then M11AddressOrgToContact(src, contact, "sponsor")
+    "SponsorLegalAddressOrg";
+
+  // Co-Sponsor Name
+  src.coSponsorNameOrg as s -> tgt.name = s "CoSponsorNameOrg";
+
+  // FIX 3: Co-Sponsor Legal Address — structured FHIR Address
+  src.coSponsorNameOrg -> tgt.contact as contact,
+    contact.purpose as p,
+    p.coding as c,
+    c.system  = "http://terminology.hl7.org/CodeSystem/contactentity-type",
+    c.code    = "ADMIN",
+    c.display = "Contact details for administrative enquiries."
+    then M11AddressOrgToContact(src, contact, "coSponsor")
+    "CoSponsorLegalAddressOrg";
+
+  // Local Sponsor Name
+  src.localSponsorNameOrg as s -> tgt.name = s "LocalSponsorNameOrg";
+
+  // FIX 3: Local Sponsor Legal Address — structured FHIR Address
+  src.localSponsorNameOrg -> tgt.contact as contact,
+    contact.purpose as p,
+    p.coding as c,
+    c.system  = "http://terminology.hl7.org/CodeSystem/contactentity-type",
+    c.code    = "ADMIN",
+    c.display = "Contact details for administrative enquiries."
+    then M11AddressOrgToContact(src, contact, "localSponsor")
+    "LocalSponsorAddressOrg";
+
+  // Device Manufacturer Name
+  src.deviceManufacturerNameOrg as s -> tgt.name = s "DeviceManufacturerNameOrg";
+
+  // FIX 3: Device Manufacturer Address — structured FHIR Address
+  src.deviceManufacturerNameOrg -> tgt.contact as contact,
+    contact.purpose as p,
+    p.coding as c,
+    c.system  = "http://terminology.hl7.org/CodeSystem/contactentity-type",
+    c.code    = "ADMIN",
+    c.display = "Contact details for administrative enquiries."
+    then M11AddressOrgToContact(src, contact, "deviceManufacturer")
+    "DeviceManufacturerAddressOrg";
+
+} // end group M11SponsorToOrganization
+
+
+// ============================================================
+// FIX 3 helper: populate Organization.contact.address sub-fields.
+// The 'party' parameter selects the right source field set via
+// separate per-party rules delegated from the caller above.
+// Each party's source fields follow the pattern:
+//   {party}AddressLine, {party}AddressCity, {party}AddressState,
+//   {party}AddressPostalCode, {party}AddressCountry
+// e.g. sponsorAddressLine, coSponsorAddressCity, etc.
+// ============================================================
+
+group M11AddressOrgToContact(
+    source src   : M11Protocol,
+    target contact : BackboneElement,
+    source party : string
+) {
+  // Sponsor address sub-fields
+  src.sponsorAddressLine as v where party = 'sponsor' ->
+    contact.address as addr, addr.line = v "SponsorAddressLine";
+  src.sponsorAddressCity as v where party = 'sponsor' ->
+    contact.address as addr, addr.city = v "SponsorAddressCity";
+  src.sponsorAddressState as v where party = 'sponsor' ->
+    contact.address as addr, addr.state = v "SponsorAddressState";
+  src.sponsorAddressPostalCode as v where party = 'sponsor' ->
+    contact.address as addr, addr.postalCode = v "SponsorAddressPostalCode";
+  src.sponsorAddressCountry as v where party = 'sponsor' ->
+    contact.address as addr, addr.country = v "SponsorAddressCountry";
+
+  // Co-Sponsor address sub-fields
+  src.coSponsorAddressLine as v where party = 'coSponsor' ->
+    contact.address as addr, addr.line = v "CoSponsorAddressLine";
+  src.coSponsorAddressCity as v where party = 'coSponsor' ->
+    contact.address as addr, addr.city = v "CoSponsorAddressCity";
+  src.coSponsorAddressState as v where party = 'coSponsor' ->
+    contact.address as addr, addr.state = v "CoSponsorAddressState";
+  src.coSponsorAddressPostalCode as v where party = 'coSponsor' ->
+    contact.address as addr, addr.postalCode = v "CoSponsorAddressPostalCode";
+  src.coSponsorAddressCountry as v where party = 'coSponsor' ->
+    contact.address as addr, addr.country = v "CoSponsorAddressCountry";
+
+  // Local Sponsor address sub-fields
+  src.localSponsorAddressLine as v where party = 'localSponsor' ->
+    contact.address as addr, addr.line = v "LocalSponsorAddressLine";
+  src.localSponsorAddressCity as v where party = 'localSponsor' ->
+    contact.address as addr, addr.city = v "LocalSponsorAddressCity";
+  src.localSponsorAddressState as v where party = 'localSponsor' ->
+    contact.address as addr, addr.state = v "LocalSponsorAddressState";
+  src.localSponsorAddressPostalCode as v where party = 'localSponsor' ->
+    contact.address as addr, addr.postalCode = v "LocalSponsorAddressPostalCode";
+  src.localSponsorAddressCountry as v where party = 'localSponsor' ->
+    contact.address as addr, addr.country = v "LocalSponsorAddressCountry";
+
+  // Device Manufacturer address sub-fields
+  src.deviceManufacturerAddressLine as v where party = 'deviceManufacturer' ->
+    contact.address as addr, addr.line = v "DeviceManufacturerAddressLine";
+  src.deviceManufacturerAddressCity as v where party = 'deviceManufacturer' ->
+    contact.address as addr, addr.city = v "DeviceManufacturerAddressCity";
+  src.deviceManufacturerAddressState as v where party = 'deviceManufacturer' ->
+    contact.address as addr, addr.state = v "DeviceManufacturerAddressState";
+  src.deviceManufacturerAddressPostalCode as v where party = 'deviceManufacturer' ->
+    contact.address as addr, addr.postalCode = v "DeviceManufacturerAddressPostalCode";
+  src.deviceManufacturerAddressCountry as v where party = 'deviceManufacturer' ->
+    contact.address as addr, addr.country = v "DeviceManufacturerAddressCountry";
+
+} // end group M11AddressOrgToContact
+
+
+// ============================================================
+// Linked resource: Practitioner
+// ============================================================
+
+group M11SponsorToPractitioner(
+    source src : M11Protocol,
+    target tgt : Practitioner
+) {
+  // Sponsor Name (person)
+  src.sponsorNamePerson as s ->
+    tgt.name as n, n.text = s "SponsorNamePerson";
+
+  // FIX 3: Sponsor Legal Address (person) — structured FHIR Address
+  // Source fields: sponsorPersonAddressLine, sponsorPersonAddressCity,
+  //                sponsorPersonAddressState, sponsorPersonAddressPostalCode,
+  //                sponsorPersonAddressCountry
+  src.sponsorNamePerson ->
+    tgt.address as addr
+    then M11PersonAddressToAddress(src, addr, "sponsor")
+    "SponsorLegalAddressPerson";
+
+  // Co-Sponsor Name (person)
+  src.coSponsorNamePerson as s ->
+    tgt.name as n, n.text = s "CoSponsorNamePerson";
+
+  // FIX 3: Co-Sponsor Legal Address (person) — structured FHIR Address
+  src.coSponsorNamePerson ->
+    tgt.address as addr
+    then M11PersonAddressToAddress(src, addr, "coSponsor")
+    "CoSponsorLegalAddressPerson";
+
+  // Local Sponsor Name (person)
+  src.localSponsorNamePerson as s ->
+    tgt.name as n, n.text = s "LocalSponsorNamePerson";
+
+  // FIX 3: Local Sponsor Address (person) — structured FHIR Address
+  src.localSponsorNamePerson ->
+    tgt.address as addr
+    then M11PersonAddressToAddress(src, addr, "localSponsor")
+    "LocalSponsorAddressPerson";
+
+  // Medical Expert contact → Practitioner.text.div
+  src.medicalExpertContact as s ->
+    tgt.text as txt,
+    txt.status = "generated",
+    txt.div    = s
+    "MedicalExpertContact";
+
+} // end group M11SponsorToPractitioner
+
+
+// ============================================================
+// FIX 3 helper: populate Practitioner.address sub-fields.
+// Source field naming convention:
+//   {party}PersonAddressLine/City/State/PostalCode/Country
+// ============================================================
+
+group M11PersonAddressToAddress(
+    source src  : M11Protocol,
+    target addr : Address,
+    source party : string
+) {
+  src.sponsorPersonAddressLine as v where party = 'sponsor' ->
+    addr.line = v "SponsorPersonAddressLine";
+  src.sponsorPersonAddressCity as v where party = 'sponsor' ->
+    addr.city = v "SponsorPersonAddressCity";
+  src.sponsorPersonAddressState as v where party = 'sponsor' ->
+    addr.state = v "SponsorPersonAddressState";
+  src.sponsorPersonAddressPostalCode as v where party = 'sponsor' ->
+    addr.postalCode = v "SponsorPersonAddressPostalCode";
+  src.sponsorPersonAddressCountry as v where party = 'sponsor' ->
+    addr.country = v "SponsorPersonAddressCountry";
+
+  src.coSponsorPersonAddressLine as v where party = 'coSponsor' ->
+    addr.line = v "CoSponsorPersonAddressLine";
+  src.coSponsorPersonAddressCity as v where party = 'coSponsor' ->
+    addr.city = v "CoSponsorPersonAddressCity";
+  src.coSponsorPersonAddressState as v where party = 'coSponsor' ->
+    addr.state = v "CoSponsorPersonAddressState";
+  src.coSponsorPersonAddressPostalCode as v where party = 'coSponsor' ->
+    addr.postalCode = v "CoSponsorPersonAddressPostalCode";
+  src.coSponsorPersonAddressCountry as v where party = 'coSponsor' ->
+    addr.country = v "CoSponsorPersonAddressCountry";
+
+  src.localSponsorPersonAddressLine as v where party = 'localSponsor' ->
+    addr.line = v "LocalSponsorPersonAddressLine";
+  src.localSponsorPersonAddressCity as v where party = 'localSponsor' ->
+    addr.city = v "LocalSponsorPersonAddressCity";
+  src.localSponsorPersonAddressState as v where party = 'localSponsor' ->
+    addr.state = v "LocalSponsorPersonAddressState";
+  src.localSponsorPersonAddressPostalCode as v where party = 'localSponsor' ->
+    addr.postalCode = v "LocalSponsorPersonAddressPostalCode";
+  src.localSponsorPersonAddressCountry as v where party = 'localSponsor' ->
+    addr.country = v "LocalSponsorPersonAddressCountry";
+
+} // end group M11PersonAddressToAddress
+
+
+// ============================================================
+// Linked resource: MedicinalProductDefinition
+// ============================================================
+
+group M11ProductToMedicinalProductDefinition(
+    source src : M11Protocol,
+    target tgt : MedicinalProductDefinition
+) {
+  // FIX 1: Sponsors Investigational Product Codes — now includes identifier.system
+  // Source fields: sponsorsInvestigationalProductCodes (value),
+  //                sponsorsInvestigationalProductCodesSystem (system URI)
+  src.sponsorsInvestigationalProductCodes as s ->
+    tgt.identifier as id,
+    id.type as t,
+    t.coding as c,
+    c.system  = "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+    c.code    = "C218675",
+    c.display = "Sponsor's Investigational Product Code",
+    id.value  = s
+    "SponsorsInvestigationalProductCodes";
+  src.sponsorsInvestigationalProductCodesSystem as sys ->
+    tgt.identifier as id,
+    id.system = sys
+    "SponsorsInvestigationalProductCodesSystem";
+
+  // Nonproprietary Names (C97054)
+  src.nonproprietary as s ->
+    tgt.name as n,
+    n.productName = s,
+    n.type as t,
+    t.coding as c,
+    c.system  = "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+    c.code    = "C97054",
+    c.display = "Nonproprietary Name(s)"
+    "NonproprietaryNames";
+
+  // Proprietary Names (C71898)
+  src.proprietaryNames as s ->
+    tgt.name as n,
+    n.productName = s,
+    n.type as t,
+    t.coding as c,
+    c.system  = "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+    c.code    = "C71898",
+    c.display = "Proprietary Name(s)"
+    "ProprietaryNames";
+
+} // end group M11ProductToMedicinalProductDefinition
