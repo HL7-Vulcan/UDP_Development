@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Section 3 – Data Entry</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background:#e8e8e8; font-family:'Calibri',Arial,sans-serif; font-size:11pt; color:#000; padding:30px 20px 60px; }
+.page { background:#fff; width:794px; min-height:1123px; margin:0 auto; padding:72px 72px 80px; box-shadow:0 4px 24px rgba(0,0,0,0.18); }
+.h1 { font-family:'Times New Roman',Times,serif; font-size:14pt; font-weight:700; margin:0 0 18px; }
+.h2 { font-family:'Times New Roman',Times,serif; font-size:14pt; font-weight:700; margin:26px 0 12px; }
+.h3 { font-family:'Times New Roman',Times,serif; font-size:12pt; font-weight:700; margin:20px 0 10px; }
+.field-wrap { position:relative; }
+.field-wrap:hover .fid { display:block; }
+.fid { display:none; position:absolute; top:-17px; left:0; background:#333; color:#fff; font-size:7.5pt; padding:1px 5px; border-radius:2px; white-space:nowrap; pointer-events:none; z-index:10; }
+textarea.fb { display:block; width:100%; background:#d0cece; color:#1a7a1a; caret-color:#1a7a1a; border:none; border-bottom:1px solid #999; font-family:'Calibri',Arial,sans-serif; font-size:11pt; line-height:1.4; padding:4px 6px; outline:none; resize:none; overflow:hidden; }
+textarea.fb:focus { background:#bfbcbc; }
+textarea.fb::placeholder { color:#9a7ab5; font-style:italic; }
+textarea.fb.req-empty { border-bottom:2px solid #c00; background:#f5d0d0; }
+.est-tbl { width:100%; border-collapse:collapse; margin:8px 0 4px; font-size:10.5pt; }
+.est-tbl .tbl-title td { background:#404040; color:#fff; font-family:Arial,sans-serif; font-weight:700; font-size:10pt; padding:5px 8px; border:1px solid #444; }
+.est-tbl .col-hdr th { background:#404040; color:#fff; font-family:Arial,sans-serif; font-weight:700; font-size:10pt; padding:5px 8px; text-align:left; border:1px solid #555; }
+.est-tbl td { border:1px solid #aaa; padding:4px 6px; vertical-align:top; }
+.est-tbl td.lbl { background:#f2f2f2; font-weight:700; font-size:10pt; width:38%; }
+.est-tbl .obj-hdr td { background:#e8e8e8; font-weight:700; font-size:10pt; border:1px solid #aaa; padding:5px 8px; }
+.ice-tbl { width:100%; border-collapse:collapse; margin:6px 0; font-size:10.5pt; }
+.ice-tbl th { background:#404040; color:#fff; font-family:Arial,sans-serif; font-weight:700; font-size:10pt; padding:5px 8px; text-align:left; border:1px solid #555; width:50%; }
+.ice-tbl td { border:1px solid #aaa; padding:3px 4px; vertical-align:top; }
+.add-btn { background:#00B050; color:#fff; border:none; border-radius:3px; padding:5px 14px; font-size:10pt; cursor:pointer; margin:8px 0; font-family:'Calibri',Arial,sans-serif; }
+.add-btn:hover { background:#008a3e; }
+.obj-block { margin-bottom:10px; }
+.obj-block + .obj-block { margin-top:18px; padding-top:14px; border-top:1px dashed #ccc; }
+.ice-label { font-weight:700; font-size:10pt; margin:10px 0 4px; }
+.btn-row { display:flex; justify-content:flex-end; margin-top:32px; gap:10px; flex-wrap:wrap; }
+.btn { padding:7px 20px; border:none; border-radius:3px; font-size:10pt; font-family:inherit; cursor:pointer; }
+.btn-primary { background:#1f3864; color:#fff; } .btn-primary:hover { background:#162a4e; }
+.btn-secondary { background:#eee; color:#333; border:1px solid #ccc; } .btn-secondary:hover { background:#ddd; }
+.modal-bd { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:200; align-items:center; justify-content:center; }
+.modal-box { background:#fff; border-radius:6px; padding:28px 32px; width:380px; box-shadow:0 8px 40px rgba(0,0,0,0.25); font-family:'Calibri',Arial,sans-serif; }
+.modal-box h2 { font-size:13pt; font-weight:700; color:#1f3864; margin-bottom:16px; }
+.modal-box .fl { display:block; font-size:10pt; font-weight:700; margin-bottom:6px; }
+.modal-box input[type=text] { width:100%; border:1px solid #aaa; border-radius:3px; padding:6px 8px; font-family:inherit; font-size:10pt; margin-bottom:14px; outline:none; }
+.fmt-row { display:flex; gap:14px; margin-bottom:20px; }
+.fmt-row label { display:flex; align-items:center; gap:5px; font-size:10pt; cursor:pointer; }
+.mbr { display:flex; justify-content:flex-end; gap:10px; }
+.sbar { position:fixed; bottom:0; left:0; right:0; background:#1f3864; color:#fff; font-size:9pt; padding:5px 18px; display:flex; justify-content:space-between; align-items:center; z-index:100; }
+#sstat { font-weight:600; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="h1">3.&nbsp;&nbsp;Trial Objectives and Associated Estimands</div>
+  <div class="h2">3.1&nbsp;&nbsp;Primary Objective(s) and Associated Estimand(s)</div>
+  <div class="h3">3.1.1&nbsp;&nbsp;Primary Objective(s) and Associated Estimand(s)</div>
+  <div id="primary-container"></div>
+  <button class="add-btn" onclick="addObjective('primary')">+ Add Primary Objective</button>
+  <div class="h2">3.2&nbsp;&nbsp;Secondary Objective(s) and Associated Estimand(s)</div>
+  <div class="h3">3.2.1&nbsp;&nbsp;Secondary Objective(s) and Associated Estimand(s)</div>
+  <div id="secondary-container"></div>
+  <button class="add-btn" onclick="addObjective('secondary')">+ Add Secondary Objective</button>
+  <div class="h2">3.3&nbsp;&nbsp;Exploratory Objective(s)</div>
+  <div class="h3">3.3.1&nbsp;&nbsp;Exploratory Objective(s)</div>
+  <div id="exploratory-container"></div>
+  <button class="add-btn" onclick="addObjective('exploratory')">+ Add Exploratory Objective</button>
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="clearAll()">Clear All</button>
+    <button class="btn btn-secondary" onclick="fillSample()">Fill with Sample Data</button>
+    <button class="btn btn-secondary" onclick="openImport()">⬆ Load from File</button>
+    <button class="btn btn-secondary" onclick="openExport()">⬇ Save to File…</button>
+    <button class="btn btn-primary" onclick="saveData()">Save to Browser</button>
+  </div>
+</div>
+
+<div class="modal-bd" id="exp-modal">
+  <div class="modal-box">
+    <h2>Save Data to File</h2>
+    <label class="fl">File name</label>
+    <input type="text" id="exp-fname" value="section3_data">
+    <label class="fl">Format</label>
+    <div class="fmt-row">
+      <label><input type="radio" name="efmt" value="json" checked> JSON</label>
+      <label><input type="radio" name="efmt" value="csv"> CSV</label>
+      <label><input type="radio" name="efmt" value="txt"> Plain Text</label>
+    </div>
+    <div class="mbr">
+      <button class="btn btn-secondary" onclick="closeExport()">Cancel</button>
+      <button class="btn btn-primary" onclick="doExport()">Download</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="imp-input" accept=".json" style="display:none" onchange="doImport(event)">
+
+<!-- Required fields confirm modal -->
+<div class="modal-bd" id="req-modal">
+  <div class="modal-box">
+    <h2 style="color:#c00;">Incomplete Required Fields</h2>
+    <p id="req-modal-msg" style="font-size:10.5pt;margin-bottom:20px;line-height:1.5;"></p>
+    <div class="mbr">
+      <button class="btn btn-secondary" onclick="document.getElementById('req-modal').style.display='none'">Cancel</button>
+      <button class="btn btn-primary" style="background:#c00;" onclick="forceSave()">Save Anyway</button>
+    </div>
+  </div>
+</div>
+
+<div class="sbar">
+  <span>Section 3 – Data Entry &nbsp;|&nbsp; Hover field for ID &nbsp;|&nbsp; Grey = data entry &nbsp;|&nbsp; Red border = required</span>
+  <span id="sstat"></span>
+</div>
+
+<script>
+const DEFS = {
+  primary: {
+    label:'Primary Objective', prefix:'01',
+    objField: { code:'C85826', req:true,  ph:'Describe the primary objective of this study' },
+    estFields:[
+      { code:'C70833',  req:false, lbl:'Population',               ph:'List conditions / diseases' },
+      { code:'C49236',  req:false, lbl:'Treatment',                ph:'List the treatments / interventions for this objective' },
+      { code:'C25212',  req:true,  lbl:'Endpoint',                 ph:'Describe the change from baseline to [timepoint] in [health measurement/outcome]' },
+      { code:'C188853', req:false, lbl:'Population-level summary', ph:'Describe the difference in mean changes between treatment conditions' },
+    ],
+    iceFields:[
+      { code:'C188856', req:true, lbl:'Intercurrent Event', ph:'Describe intercurrent event' },
+      { code:'C188857', req:true, lbl:'Strategy',           ph:'Describe strategy for dealing with intercurrent event' },
+    ]
+  },
+  secondary: {
+    label:'Secondary Objective', prefix:'02',
+    objField: { code:'C85827', req:false, ph:'Describe the secondary objective of this study' },
+    estFields:[
+      { code:'C70833',  req:false, lbl:'Population',               ph:'List conditions / diseases' },
+      { code:'C49236',  req:false, lbl:'Treatment',                ph:'List the treatments / interventions for this objective' },
+      { code:'C25212',  req:true,  lbl:'Endpoint',                 ph:'Describe the change from baseline to [timepoint] in [health measurement/outcome]' },
+      { code:'C188853', req:false, lbl:'Population-level summary', ph:'Describe the difference in mean changes between treatment conditions' },
+    ],
+    iceFields:[
+      { code:'C188856', req:true, lbl:'Intercurrent Event', ph:'Describe intercurrent event' },
+      { code:'C188857', req:true, lbl:'Strategy',           ph:'Describe strategy for dealing with intercurrent event' },
+    ]
+  },
+  exploratory: {
+    label:'Exploratory Objective', prefix:'03',
+    objField: { code:'C163559', req:false, ph:'Describe the exploratory objective of this study' },
+    estFields:[
+      { code:'C70833',  req:false, lbl:'Population',               ph:'List conditions / diseases' },
+      { code:'C49236',  req:false, lbl:'Treatment',                ph:'List the treatments / interventions for this objective' },
+      { code:'C25212',  req:true,  lbl:'Endpoint',                 ph:'Describe the change from baseline to [timepoint] in [health measurement/outcome]' },
+      { code:'C188853', req:false, lbl:'Population-level summary', ph:'Describe the difference in mean changes between treatment conditions' },
+    ],
+    iceFields:[
+      { code:'C188856', req:true, lbl:'Intercurrent Event', ph:'Describe intercurrent event' },
+      { code:'C188857', req:true, lbl:'Strategy',           ph:'Describe strategy for dealing with intercurrent event' },
+    ]
+  }
+};
+
+const counts = { primary:0, secondary:0, exploratory:0 };
+
+function fldId(prefix, objIdx, slot, code) {
+  return 'field_3_' + prefix + '_' + String(objIdx).padStart(2,'0') + '_' + String(slot).padStart(2,'0') + '_' + code;
+}
+function iceId(prefix, objIdx, row, code) {
+  return 'field_3_' + prefix + '_ice_' + objIdx + '_' + row + '_' + code;
+}
+
+function makeTA(id, ph, req) {
+  const wrap = document.createElement('div');
+  wrap.className = 'field-wrap';
+  const fidEl = document.createElement('span');
+  fidEl.className = 'fid';
+  fidEl.textContent = id;
+  const ta = document.createElement('textarea');
+  ta.className = 'fb';
+  ta.id = ta.title = id;
+  ta.placeholder = ph;
+  ta.rows = 2;
+  ta.dataset.req = req ? '1' : '0';
+  ta.addEventListener('input', () => {
+    autoResize(ta);
+    chkField(ta);
+    // if this is an ICE field, re-check its partner too
+    if (ta.id.includes('_ice_')) {
+      const block = ta.closest('.obj-block');
+      if (block) block.querySelectorAll('textarea.fb').forEach(t => { if (t !== ta && t.id.includes('_ice_')) chkField(t); });
+    }
+    autoSave();
+  });
+  wrap.appendChild(fidEl);
+  wrap.appendChild(ta);
+  return wrap;
+}
+
+function buildBlock(type, idx) {
+  const def = DEFS[type];
+  const p = def.prefix;
+  const block = document.createElement('div');
+  block.className = 'obj-block';
+  block.dataset.type = type;
+  block.dataset.idx = idx;
+
+  // H3-style objective heading — outside the table
+  const objHeading = document.createElement('p');
+  objHeading.style.cssText = 'font-family:"Times New Roman",Times,serif;font-size:12pt;font-weight:700;margin:0 0 6px;';
+  objHeading.textContent = def.label + ' #' + idx;
+  block.appendChild(objHeading);
+
+  // Objective textarea — outside the table
+  const objTaWrap = makeTA(fldId(p, idx, 1, def.objField.code), def.objField.ph, def.objField.req);
+  if (type !== 'primary') {
+    // Re-validate entire block when objective field changes
+    const objTa = objTaWrap.querySelector('textarea');
+    objTa.addEventListener('input', () => onObjFieldInput(block));
+  }
+  block.appendChild(objTaWrap);
+
+  // "Table of Estimand(s)" bold label — outside the table
+  const estSubLabel = document.createElement('p');
+  estSubLabel.className = 'ice-label';
+  estSubLabel.textContent = 'Table of Estimand(s)';
+  block.appendChild(estSubLabel);
+
+  // Estimand table — starts here with col headers then data rows
+  const tbl = document.createElement('table');
+  tbl.className = 'est-tbl';
+
+  // Column headers
+  const trCH = document.createElement('tr'); trCH.className = 'col-hdr';
+  ['Estimand Characteristic','Description'].forEach((h,hi) => {
+    const th = document.createElement('th'); th.textContent = h;
+    if (hi===0) th.style.width='62%';
+    trCH.appendChild(th);
+  });
+  tbl.appendChild(trCH);
+
+  // Estimand rows
+  def.estFields.forEach((fd, fi) => {
+    const tr = document.createElement('tr');
+    const tdL = document.createElement('td'); tdL.className = 'lbl'; tdL.textContent = fd.lbl;
+    const tdV = document.createElement('td');
+    tdV.appendChild(makeTA(fldId(p, idx, fi+2, fd.code), fd.ph, fd.req));
+    tr.appendChild(tdL); tr.appendChild(tdV);
+    tbl.appendChild(tr);
+  });
+
+  block.appendChild(tbl);
+
+  // ICE section label
+  const iceLabel = document.createElement('p');
+  iceLabel.className = 'ice-label';
+  iceLabel.textContent = 'Table of Intercurrent Events and Strategies (optional)';
+  block.appendChild(iceLabel);
+
+  // ICE table
+  const iceTbl = document.createElement('table');
+  iceTbl.className = 'ice-tbl';
+  iceTbl.dataset.type = type;
+  iceTbl.dataset.idx = idx;
+  const iceThead = iceTbl.createTHead();
+  const iceThr = iceThead.insertRow();
+  def.iceFields.forEach(fd => {
+    const th = document.createElement('th'); th.textContent = fd.lbl; iceThr.appendChild(th);
+  });
+  const iceTbody = iceTbl.createTBody();
+  addIceRow(iceTbody, type, p, idx, 1);
+  block.appendChild(iceTbl);
+
+  // Add Row button
+  const btn = document.createElement('button');
+  btn.className = 'add-btn';
+  btn.textContent = '+ Add Row';
+  btn.addEventListener('click', () => addIceRow(iceTbody, type, p, idx, iceTbody.rows.length+1));
+  block.appendChild(btn);
+
+  return block;
+}
+
+function addIceRow(tbody, type, prefix, objIdx, rowNum) {
+  const tr = tbody.insertRow();
+  DEFS[type].iceFields.forEach(fd => {
+    const td = tr.insertCell();
+    td.appendChild(makeTA(iceId(prefix, objIdx, rowNum, fd.code), fd.ph, fd.req));
+  });
+  return tr;
+}
+
+function addObjective(type) {
+  counts[type]++;
+  document.getElementById(type+'-container').appendChild(buildBlock(type, counts[type]));
+}
+
+function autoResize(el) { el.style.height='auto'; el.style.height=el.scrollHeight+'px'; }
+
+// Returns true if this textarea must have content before saving.
+function isEffectivelyRequired(ta) {
+  const block = ta.closest('.obj-block');
+  if (!block) return false;
+  const type = block.dataset.type;
+  const prefix = DEFS[type].prefix;
+  const idx = block.dataset.idx;
+  const isIceField = ta.id.includes('_ice_');
+
+  // ── ICE pair rule (all types) ──
+  // Intercurrent Event and Strategy are always optional as a pair,
+  // but if one in the pair has content the other becomes required.
+  if (isIceField) {
+    const m = ta.id.match(/_ice_(\d+)_(\d+)_/);
+    if (m) {
+      const objIdx = m[1], rowNum = m[2];
+      // find the sibling ICE field in the same row
+      const siblings = DEFS[type].iceFields
+        .map(fd => document.getElementById('field_3_' + prefix + '_ice_' + objIdx + '_' + rowNum + '_' + fd.code))
+        .filter(el => el && el !== ta);
+      const partnerHasContent = siblings.some(el => el && el.value.trim());
+      return partnerHasContent && !ta.value.trim();
+    }
+    return false;
+  }
+
+  // ── Endpoint rule ──
+  if (ta.dataset.req !== '1') return false;
+
+  // For secondary/exploratory: only required if objective description has content
+  if (type !== 'primary') {
+    const objField = document.getElementById('field_3_' + prefix + '_' + String(idx).padStart(2,'0') + '_01_' + DEFS[type].objField.code);
+    if (!objField || !objField.value.trim()) return false;
+  }
+  return true;
+}
+
+function chkField(ta) {
+  if (isEffectivelyRequired(ta) && !ta.value.trim()) ta.classList.add('req-empty');
+  else ta.classList.remove('req-empty');
+}
+function validateAll() {
+  let ok = true;
+  document.querySelectorAll('textarea.fb').forEach(ta => {
+    chkField(ta);
+    if (isEffectivelyRequired(ta) && !ta.value.trim()) ok = false;
+  });
+  return ok;
+}
+// When the objective field changes, re-validate all fields in the same block
+function onObjFieldInput(block) {
+  block.querySelectorAll('textarea.fb').forEach(ta => chkField(ta));
+}
+
+function collectData() {
+  const d={};
+  document.querySelectorAll('textarea.fb[id]').forEach(el => { d[el.id]=el.value; });
+  return d;
+}
+
+function applyData(data) {
+  const pfxMap={'01':'primary','02':'secondary','03':'exploratory'};
+  const needed={primary:0,secondary:0,exploratory:0};
+  const iceNeeded={};
+
+  Object.keys(data).forEach(id => {
+    const ice = id.includes('_ice_');
+    if (ice) {
+      const m = id.match(/^field_3_(0[123])_ice_(\d+)_(\d+)_/);
+      if (m) {
+        const type=pfxMap[m[1]], objI=parseInt(m[2]), rowI=parseInt(m[3]);
+        needed[type]=Math.max(needed[type],objI);
+        const k=type+'|'+objI;
+        iceNeeded[k]=Math.max(iceNeeded[k]||1,rowI);
+      }
+    } else {
+      const m = id.match(/^field_3_(0[123])_(\d+)_/);
+      if (m) { const type=pfxMap[m[1]]; needed[type]=Math.max(needed[type],parseInt(m[2])); }
+    }
+  });
+
+  Object.entries(needed).forEach(([type,n]) => { while(counts[type]<n) addObjective(type); });
+
+  Object.entries(iceNeeded).forEach(([key,maxRow]) => {
+    const [type,objIdxStr]=key.split('|'), objIdx=parseInt(objIdxStr), p=DEFS[type].prefix;
+    document.querySelectorAll(`table.ice-tbl[data-type="${type}"][data-idx="${objIdx}"] tbody`).forEach(tbody => {
+      while(tbody.rows.length<maxRow) addIceRow(tbody,type,p,objIdx,tbody.rows.length+1);
+    });
+  });
+
+  Object.entries(data).forEach(([id,val]) => {
+    const el=document.getElementById(id);
+    if(el) { el.value=val; autoResize(el); chkField(el); }
+  });
+}
+
+function setStat(msg,ms) {
+  const el=document.getElementById('sstat'); el.textContent=msg;
+  if(ms) setTimeout(()=>el.textContent='',ms);
+}
+
+function saveData() {
+  if (!validateAll()) {
+    const missing = [...document.querySelectorAll('textarea.fb.req-empty')].length;
+    document.getElementById('req-modal-msg').textContent =
+      missing + ' required field' + (missing !== 1 ? 's are' : ' is') +
+      ' empty (highlighted in red). Do you still want to save?';
+    pendingAction = 'browser';
+    document.getElementById('req-modal').style.display = 'flex';
+    return;
+  }
+  doSave();
+}
+function forceSave() {
+  document.getElementById('req-modal').style.display = 'none';
+  if (pendingAction === 'export') {
+    pendingAction = null;
+    showExportModal();
+  } else {
+    pendingAction = null;
+    doSave();
+  }
+}
+function doSave() {
+  localStorage.setItem('s3data', JSON.stringify(collectData()));
+  setStat('✓ Saved ' + new Date().toLocaleTimeString(), 3000);
+}
+function autoSave() { localStorage.setItem('s3data',JSON.stringify(collectData())); }
+
+function clearAll() {
+  if(!confirm('Clear all entered data?')) return;
+  document.querySelectorAll('textarea.fb').forEach(el=>{el.value='';el.style.height='';el.classList.remove('req-empty');});
+  localStorage.removeItem('s3data');
+  setStat('Cleared',2000);
+}
+function fillSample() {
+  document.querySelectorAll('textarea.fb').forEach(el=>{
+    if(el.placeholder){el.value=el.placeholder;autoResize(el);el.classList.remove('req-empty');}
+  });
+  autoSave();
+}
+
+let pendingAction = null;
+
+function openExport() {
+  if (!validateAll()) {
+    const missing = [...document.querySelectorAll('textarea.fb.req-empty')].length;
+    document.getElementById('req-modal-msg').textContent =
+      missing + ' required field' + (missing !== 1 ? 's are' : ' is') +
+      ' empty (highlighted in red). Do you still want to save?';
+    pendingAction = 'export';
+    document.getElementById('req-modal').style.display = 'flex';
+    return;
+  }
+  showExportModal();
+}
+function showExportModal() {
+  document.getElementById('exp-fname').value='section3_data_'+new Date().toISOString().slice(0,10);
+  document.getElementById('exp-modal').style.display='flex';
+  document.getElementById('exp-fname').focus();
+}
+function closeExport() { document.getElementById('exp-modal').style.display='none'; }
+function doExport() {
+  const data=collectData(), fmt=document.querySelector('input[name="efmt"]:checked').value;
+  const name=document.getElementById('exp-fname').value.trim()||'section3_data';
+  let content,mime,ext;
+  if(fmt==='json'){content=JSON.stringify(data,null,2);mime='application/json';ext='.json';}
+  else if(fmt==='csv'){
+    const rows=[['field_id','value']];
+    Object.entries(data).forEach(([k,v])=>rows.push([k,'"'+v.replace(/"/g,'""')+'"']));
+    content=rows.map(r=>r.join(',')).join('\n');mime='text/csv';ext='.csv';
+  } else {
+    content=Object.entries(data).map(([k,v])=>k+':\n'+v).join('\n\n');mime='text/plain';ext='.txt';
+  }
+  const a=document.createElement('a');
+  a.href='data:'+mime+';charset=utf-8,'+encodeURIComponent(content);
+  a.download=name+ext;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  closeExport();
+  setStat('⬇ Downloaded '+name+ext,4000);
+}
+document.getElementById('exp-modal').addEventListener('click',e=>{if(e.target===document.getElementById('exp-modal'))closeExport();});
+
+function openImport(){document.getElementById('imp-input').value='';document.getElementById('imp-input').click();}
+function doImport(e){
+  const file=e.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    try{applyData(JSON.parse(ev.target.result));autoSave();setStat('⬆ Loaded from '+file.name,4000);}
+    catch(err){alert('Could not read file — please use a JSON file exported from this form.');}
+  };
+  reader.readAsText(file);
+}
+
+addObjective('primary');
+addObjective('secondary');
+addObjective('exploratory');
+const saved=localStorage.getItem('s3data');
+if(saved){try{applyData(JSON.parse(saved));}catch(e){}}
+</script>
+</body>
+</html>

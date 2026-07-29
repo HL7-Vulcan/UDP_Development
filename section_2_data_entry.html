@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Section 2 – Data Entry</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #e8e8e8;
+    font-family: 'Calibri', 'Source Sans 3', Arial, sans-serif;
+    font-size: 11pt;
+    color: #000;
+    padding: 30px 20px 60px 20px;
+  }
+
+  .page {
+    background: #fff;
+    width: 794px;
+    min-height: 1123px;
+    margin: 0 auto;
+    padding: 72px 72px 80px 72px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+  }
+
+  .h1 {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 14pt;
+    font-weight: 700;
+    color: #000;
+    margin: 0 0 16px 0;
+  }
+  .h2 {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 14pt;
+    font-weight: 700;
+    color: #000;
+    margin: 24px 0 12px 0;
+  }
+  .h3 {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    font-weight: 700;
+    color: #000;
+    margin: 20px 0 10px 0;
+  }
+  .h4 {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    font-weight: 700;
+    color: #000;
+    margin: 16px 0 8px 0;
+    padding-left: 16px;
+  }
+
+  .field-wrap {
+    position: relative;
+    margin-bottom: 14px;
+  }
+  .field-wrap:hover .field-id { display: block; }
+  .field-id {
+    display: none;
+    position: absolute;
+    top: -18px;
+    left: 0;
+    background: #333;
+    color: #fff;
+    font-size: 8pt;
+    padding: 1px 6px;
+    border-radius: 2px;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  textarea.field-block {
+    display: block;
+    width: 100%;
+    border: none;
+    border-bottom: 1.5px solid #7030A0;
+    background: transparent;
+    color: #7030A0;
+    font-family: 'Calibri', 'Source Sans 3', Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    padding: 2px 2px 3px 2px;
+    outline: none;
+    resize: none;
+    overflow: hidden;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  textarea.field-block:focus {
+    border-bottom-color: #4a007a;
+    background: #f9f2ff;
+    border-radius: 2px 2px 0 0;
+  }
+  textarea.field-block::placeholder {
+    color: #c0a0d8;
+    font-style: italic;
+  }
+
+  /* h4 fields indented to match heading */
+  .h4 + .field-wrap { padding-left: 16px; }
+
+  .btn-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 32px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 7px 20px;
+    border: none;
+    border-radius: 3px;
+    font-size: 10pt;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-primary { background: #1f3864; color: #fff; }
+  .btn-primary:hover { background: #162a4e; }
+  .btn-secondary { background: #eee; color: #333; border: 1px solid #ccc; }
+  .btn-secondary:hover { background: #ddd; }
+
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-box {
+    background: #fff;
+    border-radius: 6px;
+    padding: 28px 32px;
+    width: 380px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.25);
+    font-family: 'Calibri', Arial, sans-serif;
+  }
+  .modal-box h2 {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #1f3864;
+    margin-bottom: 16px;
+  }
+  .modal-box .field-label {
+    display: block;
+    font-size: 10pt;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .modal-box input[type=text] {
+    width: 100%;
+    border: 1px solid #aaa;
+    border-radius: 3px;
+    padding: 6px 8px;
+    font-family: inherit;
+    font-size: 10pt;
+    margin-bottom: 14px;
+    outline: none;
+  }
+  .modal-box .fmt-row {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .modal-box .fmt-row label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10pt;
+    cursor: pointer;
+  }
+  .modal-btn-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  .status-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: #1f3864;
+    color: #fff;
+    font-size: 9pt;
+    padding: 5px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+  }
+  #save-status { font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="h1">2.&nbsp;&nbsp;Introduction</div>
+
+  <div class="h2">2.1&nbsp;&nbsp;Purpose of Trial</div>
+
+  <div class="field-wrap">
+    <span class="field-id">field_2_01</span>
+    <textarea class="field-block" id="field_2_01" rows="4"
+      placeholder="Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum &quot;lorem ipsum&quot; incipiunt, sed ita translatae non sunt textus laetus."
+      title="field_2_01" oninput="autoResize(this)"></textarea>
+  </div>
+
+  <div class="h2">2.2&nbsp;&nbsp;Assessment of Risks and Benefits</div>
+
+  <div class="h3">2.2.1&nbsp;&nbsp;Risk Summary and Mitigation Strategy</div>
+
+  <div class="h4">Trial Intervention</div>
+
+  <div class="field-wrap">
+    <span class="field-id">field_2_02</span>
+    <textarea class="field-block" id="field_2_02" rows="4"
+      placeholder="Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum &quot;lorem ipsum&quot; incipiunt, sed ita translatae non sunt textus laetus."
+      title="field_2_02" oninput="autoResize(this)"></textarea>
+  </div>
+
+  <div class="h4">Trial Procedures</div>
+
+  <div class="field-wrap">
+    <span class="field-id">field_2_03</span>
+    <textarea class="field-block" id="field_2_03" rows="4"
+      placeholder="Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum &quot;lorem ipsum&quot; incipiunt, sed ita translatae non sunt textus laetus."
+      title="field_2_03" oninput="autoResize(this)"></textarea>
+  </div>
+
+  <div class="h4">Other</div>
+
+  <div class="field-wrap">
+    <span class="field-id">field_2_04</span>
+    <textarea class="field-block" id="field_2_04" rows="4"
+      placeholder="Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum &quot;lorem ipsum&quot; incipiunt, sed ita translatae non sunt textus laetus."
+      title="field_2_04" oninput="autoResize(this)"></textarea>
+  </div>
+
+  <div class="h3">2.2.2&nbsp;&nbsp;Benefit Summary</div>
+
+  <div class="field-wrap">
+    <span class="field-id">field_2_05</span>
+    <textarea class="field-block" id="field_2_05" rows="4"
+      placeholder="Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum &quot;lorem ipsum&quot; incipiunt, sed ita translatae non sunt textus laetus."
+      title="field_2_05" oninput="autoResize(this)"></textarea>
+  </div>
+
+  <div class="h3">2.2.3&nbsp;&nbsp;Overall Risk-Benefit Assessment</div>
+
+  <div class="field-wrap">
+    <span class="field-id">field_2_06</span>
+    <textarea class="field-block" id="field_2_06" rows="4"
+      placeholder="Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum &quot;lorem ipsum&quot; incipiunt, sed ita translatae non sunt textus laetus."
+      title="field_2_06" oninput="autoResize(this)"></textarea>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="clearFields()">Clear All</button>
+    <button class="btn btn-secondary" onclick="fillWithSample()">Fill with Sample Data</button>
+    <button class="btn btn-secondary" onclick="openImport()">⬆ Load from File</button>
+    <button class="btn btn-secondary" onclick="openExport()">⬇ Save to File…</button>
+    <button class="btn btn-primary" onclick="saveData()">Save to Browser</button>
+  </div>
+
+</div>
+
+<!-- Export modal -->
+<div class="modal-backdrop" id="export-modal">
+  <div class="modal-box">
+    <h2>Save Data to File</h2>
+    <label class="field-label">File name</label>
+    <input type="text" id="export-filename" value="section2_data">
+    <label class="field-label">Format</label>
+    <div class="fmt-row">
+      <label><input type="radio" name="export-fmt" value="json" checked> JSON</label>
+      <label><input type="radio" name="export-fmt" value="csv"> CSV</label>
+      <label><input type="radio" name="export-fmt" value="txt"> Plain Text</label>
+    </div>
+    <div class="modal-btn-row">
+      <button class="btn btn-secondary" onclick="closeExport()">Cancel</button>
+      <button class="btn btn-primary" onclick="doExport()">Download</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="import-file-input" accept=".json" style="display:none" onchange="doImport(event)">
+
+<div class="status-bar">
+  <span>Section 2 – Data Entry &nbsp;|&nbsp; Hover a field to see its ID &nbsp;|&nbsp; Purple = data entry</span>
+  <span id="save-status"></span>
+</div>
+
+<script>
+  function autoResize(el) {
+    el.style.height = 'auto';
+    el.style.height = el.scrollHeight + 'px';
+  }
+
+  function allFields() {
+    return document.querySelectorAll('[id^="field_2_"]');
+  }
+
+  function collectData() {
+    const data = {};
+    allFields().forEach(el => { data[el.id] = el.value; });
+    return data;
+  }
+
+  function setStatus(msg, ms) {
+    const el = document.getElementById('save-status');
+    el.textContent = msg;
+    if (ms) setTimeout(() => { el.textContent = ''; }, ms);
+  }
+
+  function saveData() {
+    localStorage.setItem('section2_data', JSON.stringify(collectData()));
+    setStatus('✓ Saved ' + new Date().toLocaleTimeString(), 3000);
+  }
+
+  function loadData() {
+    const raw = localStorage.getItem('section2_data');
+    if (!raw) return;
+    try {
+      const data = JSON.parse(raw);
+      Object.entries(data).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) { el.value = val; autoResize(el); }
+      });
+    } catch(e) {}
+  }
+
+  function clearFields() {
+    if (!confirm('Clear all entered data?')) return;
+    allFields().forEach(el => { el.value = ''; el.style.height = ''; });
+    localStorage.removeItem('section2_data');
+    setStatus('Cleared', 2000);
+  }
+
+  function fillWithSample() {
+    allFields().forEach(el => {
+      if (el.placeholder) { el.value = el.placeholder; autoResize(el); }
+    });
+    saveData();
+  }
+
+  function openExport() {
+    const ts = new Date().toISOString().slice(0,10);
+    document.getElementById('export-filename').value = 'section2_data_' + ts;
+    document.getElementById('export-modal').style.display = 'flex';
+    document.getElementById('export-filename').focus();
+  }
+  function closeExport() {
+    document.getElementById('export-modal').style.display = 'none';
+  }
+  function doExport() {
+    const data = collectData();
+    const fmt  = document.querySelector('input[name="export-fmt"]:checked').value;
+    const name = document.getElementById('export-filename').value.trim() || 'section2_data';
+    let content, mime, ext;
+
+    if (fmt === 'json') {
+      content = JSON.stringify(data, null, 2);
+      mime = 'application/json'; ext = '.json';
+    } else if (fmt === 'csv') {
+      const rows = [['field_id','value']];
+      Object.entries(data).forEach(([k,v]) => rows.push([k, '"' + v.replace(/"/g,'""') + '"']));
+      content = rows.map(r => r.join(',')).join('\n');
+      mime = 'text/csv'; ext = '.csv';
+    } else {
+      content = Object.entries(data).map(([k,v]) => k + ': ' + v).join('\n\n');
+      mime = 'text/plain'; ext = '.txt';
+    }
+
+    const encoded = 'data:' + mime + ';charset=utf-8,' + encodeURIComponent(content);
+    const a = document.createElement('a');
+    a.href = encoded; a.download = name + ext;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    closeExport();
+    setStatus('⬇ Downloaded ' + name + ext, 4000);
+  }
+  document.getElementById('export-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeExport();
+  });
+
+  function openImport() {
+    document.getElementById('import-file-input').value = '';
+    document.getElementById('import-file-input').click();
+  }
+  function doImport(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      try {
+        const data = JSON.parse(ev.target.result);
+        Object.entries(data).forEach(([id, val]) => {
+          const el = document.getElementById(id);
+          if (el) { el.value = val; autoResize(el); }
+        });
+        saveData();
+        setStatus('⬆ Loaded from ' + file.name, 4000);
+      } catch(err) {
+        alert('Could not read file. Please use a JSON file previously exported from this form.');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  document.addEventListener('input', e => {
+    if (e.target.id && e.target.id.startsWith('field_2_')) saveData();
+  });
+
+  loadData();
+</script>
+</body>
+</html>
