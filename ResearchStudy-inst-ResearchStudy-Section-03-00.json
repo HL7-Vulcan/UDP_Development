@@ -1,0 +1,205 @@
+{
+  "resourceType": "ResearchStudy",
+  "id": "inst-ResearchStudy-Section-03-00",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-research-study-profile"
+    ]
+  },
+  "identifier": [
+    {
+      "type": {
+        "coding": [
+          {
+            "code": "C132351",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "Sponsor Protocol Identifier"
+          }
+        ]
+      },
+      "system": "https://exemplarSponsor.com/sponsor-identifier",
+      "value": "ABC-Exemplar",
+      "use": "usual"
+    }
+  ],
+  "extension": [
+    {
+      "extension": [
+        {
+          "extension": [
+            {
+              "url": "code",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "code": "C218528",
+                    "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                    "display": "ICH M11 Protocol Section 3.1.1 Primary Objective"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "objective",
+              "valueString": "This is the primary objective"
+            },
+            {
+              "extension": [
+                {
+                  "url": "population",
+                  "valueString": "This is the population"
+                },
+                {
+                  "url": "treatment",
+                  "valueString": "This is the treatment"
+                },
+                {
+                  "url": "endpoint",
+                  "valueString": "This is the endpoint"
+                },
+                {
+                  "url": "summary",
+                  "valueString": "This is the summary"
+                }
+              ],
+              "url": "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-estimands"
+            },
+            {
+              "extension": [
+                {
+                  "url": "event",
+                  "valueString": "This is event 00"
+                },
+                {
+                  "url": "strategy",
+                  "valueString": "This is strategy 00"
+                }
+              ],
+              "url": "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-intercurrent-events"
+            }
+          ],
+          "url": "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-objective"
+        },
+        {
+          "extension": [
+            {
+              "url": "code",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "code": "C218532",
+                    "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                    "display": "ICH M11 Protocol Section 3.3.1 Exploratory Objective"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "objective",
+              "valueString": "This is the exploratory objective"
+            },
+            {
+              "extension": [
+                {
+                  "url": "population",
+                  "valueString": "This is the population"
+                },
+                {
+                  "url": "treatment",
+                  "valueReference": {
+                    "reference": "Extension/inst-usdm-estimand-treatment-01"
+                  }
+                },
+                {
+                  "url": "endpoint",
+                  "valueString": "This is the endpoint"
+                },
+                {
+                  "url": "summary",
+                  "valueString": "This is the summary"
+                }
+              ],
+              "url": "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-estimands"
+            },
+            {
+              "extension": [
+                {
+                  "url": "event",
+                  "valueString": "This is event 10"
+                },
+                {
+                  "url": "strategy",
+                  "valueString": "This is strategy 10"
+                }
+              ],
+              "url": "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-intercurrent-events"
+            },
+            {
+              "extension": [
+                {
+                  "url": "event",
+                  "valueString": "This is event 11"
+                },
+                {
+                  "url": "strategy",
+                  "valueString": "This is strategy 11"
+                }
+              ],
+              "url": "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-intercurrent-events"
+            },
+            {
+              "extension": [
+                {
+                  "url": "population",
+                  "valueString": "This is the population"
+                },
+                {
+                  "url": "treatment",
+                  "valueReference": {
+                    "reference": "Extension/inst-usdm-estimand-treatment-01"
+                  }
+                },
+                {
+                  "url": "endpoint",
+                  "valueString": "This is the endpoint"
+                },
+                {
+                  "url": "summary",
+                  "valueString": "This is the summary"
+                }
+              ],
+              "url": "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-estimands"
+            },
+            {
+              "extension": [
+                {
+                  "url": "event",
+                  "valueString": "This is event 20"
+                },
+                {
+                  "url": "strategy",
+                  "valueString": "This is strategy 20"
+                }
+              ],
+              "url": "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-intercurrent-events"
+            }
+          ],
+          "url": "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-objective"
+        }
+      ],
+      "url": "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-section-03"
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-research-study",
+      "extension": [
+        {
+          "url": "originalProtocol"
+        },
+        {
+          "url": "versionDate"
+        }
+      ]
+    }
+  ],
+  "status": "active"
+}
