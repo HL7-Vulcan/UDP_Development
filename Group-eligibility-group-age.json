@@ -1,0 +1,60 @@
+{
+  "resourceType": "Group",
+  "id": "eligibility-group-age",
+  "characteristic": [
+    {
+      "valueRange": {
+        "low": {
+          "value": 30,
+          "code": "a",
+          "system": "http://unitsofmeasure.org",
+          "unit": "years"
+        },
+        "high": {
+          "value": 60,
+          "code": "a",
+          "system": "http://unitsofmeasure.org",
+          "unit": "years"
+        }
+      },
+      "code": {
+        "coding": [
+          {
+            "code": "397669002",
+            "system": "http://snomed.info/sct",
+            "display": "Age"
+          }
+        ]
+      },
+      "exclude": false,
+      "description": "aged 30-60 years"
+    },
+    {
+      "valueQuantity": {
+        "comparator": ">=",
+        "value": 35,
+        "code": "kg/m2",
+        "system": "http://unitsofmeasure.org",
+        "unit": "kilogram per square meter"
+      },
+      "code": {
+        "coding": [
+          {
+            "code": "39156-5",
+            "system": "http://loinc.org",
+            "display": "Body mass index (BMI) [Ratio]"
+          }
+        ]
+      },
+      "exclude": false,
+      "description": "body-mass index of 35 kg/m(2) or more"
+    }
+  ],
+  "name": "Eligibility Criteria - Age & BMI",
+  "title": "Elgibility Criteria covering Age and BMI",
+  "status": "active",
+  "description": "Patients aged 30-60 years with a body-mass index of 35 kg/m(2) ",
+  "type": "person",
+  "membership": "definitional",
+  "combinationMethod": "all-of"
+}

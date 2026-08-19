@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Section 5 – Data Entry</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background:#e8e8e8; font-family:'Calibri',Arial,sans-serif; font-size:11pt; color:#000; padding:30px 20px 60px; }
+.page { background:#fff; width:794px; min-height:1123px; margin:0 auto; padding:72px 72px 80px; box-shadow:0 4px 24px rgba(0,0,0,0.18); }
+
+/* Headings */
+.h1 { font-family:'Times New Roman',Times,serif; font-size:14pt; font-weight:700; margin:0 0 18px; }
+.h2 { font-family:'Times New Roman',Times,serif; font-size:14pt; font-weight:700; margin:26px 0 10px; display:flex; align-items:center; gap:12px; }
+.h3 { font-family:'Times New Roman',Times,serif; font-size:12pt; font-weight:700; margin:20px 0 8px; }
+.h4 { font-family:'Times New Roman',Times,serif; font-size:12pt; font-weight:700; margin:16px 0 6px; }
+
+/* Body text */
+.doc-p { font-size:10.5pt; line-height:1.5; margin:8px 0 10px; color:#000; }
+
+/* Field wrapper */
+.field-wrap { position:relative; margin-bottom:10px; }
+.field-wrap:hover .fid { display:block; }
+.fid { display:none; position:absolute; top:-17px; left:0; background:#333; color:#fff; font-size:7.5pt; padding:1px 5px; border-radius:2px; white-space:nowrap; pointer-events:none; z-index:10; }
+
+textarea.fb {
+  display:block; width:100%;
+  background:#d0cece; color:#1a7a1a;
+  border:none; border-bottom:1.5px solid #999;
+  font-family:'Calibri',Arial,sans-serif; font-size:11pt;
+  line-height:1.4; padding:4px 6px;
+  outline:none; resize:none; overflow:hidden;
+  transition:background 0.15s, opacity 0.2s;
+}
+textarea.fb:focus { background:#bfbcbc; }
+textarea.fb::placeholder { color:#9a7ab5; font-style:italic; }
+textarea.fb.req-empty { border-bottom:2px solid #c00; background:#f5d0d0; }
+textarea.fb.disabled { opacity:0.4; pointer-events:none; background:#e8e8e8; }
+
+/* Criteria tables */
+.crit-tbl { width:100%; border-collapse:collapse; margin:8px 0 4px; font-size:10.5pt; }
+.crit-tbl th { background:#404040; color:#fff; font-family:Arial,sans-serif; font-weight:700; font-size:10pt; padding:5px 8px; text-align:left; border:1px solid #555; }
+.crit-tbl td { border:1px solid #aaa; padding:3px 4px; vertical-align:top; }
+.crit-tbl td.row-num { background:#f2f2f2; padding:2px; width:40px; }
+.row-num-input { width:100%; background:#d0cece; color:#1a7a1a; border:none; border-bottom:1px solid #999; font-family:'Calibri',Arial,sans-serif; font-size:11pt; font-weight:700; text-align:center; padding:3px 2px; outline:none; }
+.row-num-input:focus { background:#bfbcbc; }
+
+/* Green Add Row button */
+.add-btn { background:#00B050; color:#fff; border:none; border-radius:3px; padding:4px 12px; font-size:10pt; cursor:pointer; font-family:'Calibri',Arial,sans-serif; white-space:nowrap; }
+.add-btn:hover { background:#008a3e; }
+
+/* Info button */
+.info-btn { background:none; border:2px solid #1f3864; color:#1f3864; border-radius:50%; width:24px; height:24px; font-size:13px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:0; line-height:1; flex-shrink:0; }
+.info-btn:hover { background:#1f3864; color:#fff; }
+
+/* Info modal */
+.info-modal-bd { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:300; align-items:center; justify-content:center; }
+.info-modal-box { background:#fff; border-radius:6px; padding:24px 28px; width:420px; box-shadow:0 8px 40px rgba(0,0,0,0.25); font-family:'Calibri',Arial,sans-serif; }
+.info-modal-box h3 { font-size:11pt; font-weight:700; color:#1f3864; margin-bottom:12px; }
+.info-modal-box p { font-size:10.5pt; line-height:1.5; color:#000; margin-bottom:16px; }
+
+/* Toolbar */
+.btn-row { display:flex; justify-content:flex-end; margin-top:32px; gap:10px; flex-wrap:wrap; }
+.btn { padding:7px 20px; border:none; border-radius:3px; font-size:10pt; font-family:inherit; cursor:pointer; }
+.btn-primary { background:#1f3864; color:#fff; } .btn-primary:hover { background:#162a4e; }
+.btn-secondary { background:#eee; color:#333; border:1px solid #ccc; } .btn-secondary:hover { background:#ddd; }
+
+/* Modals */
+.modal-bd { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:200; align-items:center; justify-content:center; }
+.modal-box { background:#fff; border-radius:6px; padding:28px 32px; width:380px; box-shadow:0 8px 40px rgba(0,0,0,0.25); font-family:'Calibri',Arial,sans-serif; }
+.modal-box h2 { font-size:13pt; font-weight:700; color:#1f3864; margin-bottom:16px; }
+.modal-box .fl { display:block; font-size:10pt; font-weight:700; margin-bottom:6px; }
+.modal-box input[type=text] { width:100%; border:1px solid #aaa; border-radius:3px; padding:6px 8px; font-family:inherit; font-size:10pt; margin-bottom:14px; outline:none; }
+.fmt-row { display:flex; gap:14px; margin-bottom:20px; }
+.fmt-row label { display:flex; align-items:center; gap:5px; font-size:10pt; cursor:pointer; }
+.mbr { display:flex; justify-content:flex-end; gap:10px; }
+
+/* Status bar */
+.sbar { position:fixed; bottom:0; left:0; right:0; background:#1f3864; color:#fff; font-size:9pt; padding:5px 18px; display:flex; justify-content:space-between; align-items:center; z-index:100; }
+#sstat { font-weight:600; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="h1">5.&nbsp;&nbsp;Trial Population</div>
+
+  <!-- 5.1 -->
+  <div class="h2">5.1&nbsp;&nbsp;Description of Trial Population and Rationale</div>
+  <div class="field-wrap">
+    <span class="fid">field_5_01_C218739</span>
+    <textarea class="fb" id="field_5_01_C218739" data-req="required" rows="3"
+      placeholder="Enter Description of Trial Population and Rationale"
+      oninput="autoResize(this);chkField(this);autoSave()"></textarea>
+  </div>
+  <p class="doc-p">Prospective approval of protocol deviations to recruitment and enrollment criteria, also known as protocol waivers or exemptions, are not permitted.</p>
+
+  <!-- 5.2 Inclusion Criteria -->
+  <div class="h2">
+    5.2&nbsp;&nbsp;Inclusion Criteria
+    <button class="add-btn" onclick="addCritRow('incl-tbody','incl')">+ Add Row</button>
+    <button class="info-btn" onclick="document.getElementById('incl-info-modal').style.display='flex'" title="More information">&#x24D8;</button>
+  </div>
+  <p class="doc-p">To be eligible to participate in this trial, an individual must meet all the following criteria:</p>
+  <table class="crit-tbl">
+    <thead>
+      <tr>
+        <th style="width:40px">#</th>
+        <th>Inclusion Criterion</th>
+      </tr>
+    </thead>
+    <tbody id="incl-tbody"></tbody>
+  </table>
+
+  <!-- 5.3 Exclusion Criteria -->
+  <div class="h2">
+    5.3&nbsp;&nbsp;Exclusion Criteria
+    <button class="add-btn" onclick="addCritRow('excl-tbody','excl')">+ Add Row</button>
+    <button class="info-btn" onclick="document.getElementById('excl-info-modal').style.display='flex'" title="More information">&#x24D8;</button>
+  </div>
+  <p class="doc-p">An individual who meets any of the following criteria will be excluded from participation in this trial:</p>
+  <table class="crit-tbl">
+    <thead>
+      <tr>
+        <th style="width:40px">#</th>
+        <th>Exclusion Criterion</th>
+      </tr>
+    </thead>
+    <tbody id="excl-tbody"></tbody>
+  </table>
+
+  <!-- 5.4 Contraception -->
+  <div class="h2">5.4&nbsp;&nbsp;Contraception</div>
+
+  <div class="h3">5.4.1&nbsp;&nbsp;Definitions Related to Childbearing Potential</div>
+  <div class="field-wrap">
+    <span class="fid">field_5_04_C218740</span>
+    <textarea class="fb" id="field_5_04_C218740" data-req="required" rows="3"
+      placeholder="Enter Definitions Related to Childbearing Potential"
+      oninput="autoResize(this);chkField(this);autoSave()"></textarea>
+  </div>
+
+  <div class="h3">5.4.2&nbsp;&nbsp;Contraception Requirements</div>
+  <div class="field-wrap">
+    <span class="fid">field_5_05_C218741</span>
+    <textarea class="fb" id="field_5_05_C218741" data-req="required" rows="3"
+      placeholder="Describe the Contraception Requirements"
+      oninput="autoResize(this);chkField(this);autoSave()"></textarea>
+  </div>
+
+  <!-- 5.5 Lifestyle Restrictions -->
+  <div class="h2">5.5&nbsp;&nbsp;Lifestyle Restrictions</div>
+  <div class="field-wrap">
+    <span class="fid">field_5_06_C218742</span>
+    <textarea class="fb" id="field_5_06_C218742" data-req="alternate_1" data-alt-first="true" rows="3"
+      placeholder="Either Enter Lifestyle Restrictions here or in the subsections that follow"
+      oninput="autoResize(this);handleAlt(this);autoSave()"></textarea>
+  </div>
+
+  <div class="h3">5.5.1&nbsp;&nbsp;Meals and Dietary Restrictions</div>
+  <div class="field-wrap">
+    <span class="fid">field_5_07_C218743</span>
+    <textarea class="fb" id="field_5_07_C218743" data-req="alternate_1" rows="3"
+      placeholder="Meals and Dietary Restrictions"
+      oninput="autoResize(this);handleAlt(this);autoSave()"></textarea>
+  </div>
+
+  <div class="h3">5.5.2&nbsp;&nbsp;Caffeine, Alcohol, Tobacco, and Other Restrictions</div>
+  <div class="field-wrap">
+    <span class="fid">field_5_08_C218744</span>
+    <textarea class="fb" id="field_5_08_C218744" data-req="alternate_1" rows="3"
+      placeholder="Describe Caffeine, Alcohol, Tobacco, and Other Restrictions"
+      oninput="autoResize(this);handleAlt(this);autoSave()"></textarea>
+  </div>
+
+  <div class="h3">5.5.3&nbsp;&nbsp;Physical Activity Restrictions</div>
+  <div class="field-wrap">
+    <span class="fid">field_5_09_C218745</span>
+    <textarea class="fb" id="field_5_09_C218745" data-req="alternate_1" rows="3"
+      placeholder="Physical Activity Restrictions"
+      oninput="autoResize(this);handleAlt(this);autoSave()"></textarea>
+  </div>
+
+  <div class="h3">5.5.4&nbsp;&nbsp;Other Activity Restrictions</div>
+  <div class="field-wrap">
+    <span class="fid">field_5_10_C218746</span>
+    <textarea class="fb" id="field_5_10_C218746" data-req="alternate_1" rows="3"
+      placeholder="Other Activity Restrictions"
+      oninput="autoResize(this);handleAlt(this);autoSave()"></textarea>
+  </div>
+
+  <!-- 5.6 Screen Failure and Rescreening -->
+  <div class="h2">5.6&nbsp;&nbsp;Screen Failure and Rescreening</div>
+
+  <div class="h4">Screen Failure</div>
+  <div class="field-wrap">
+    <span class="fid">field_5_11_C49628</span>
+    <textarea class="fb" id="field_5_11_C49628" data-req="required" rows="3"
+      placeholder="Screen Failure"
+      oninput="autoResize(this);chkField(this);autoSave()"></textarea>
+  </div>
+
+  <div class="h4">Rescreening</div>
+  <div class="field-wrap">
+    <span class="fid">field_5_12_C179373</span>
+    <textarea class="fb" id="field_5_12_C179373" data-req="required" rows="3"
+      placeholder="Rescreening"
+      oninput="autoResize(this);chkField(this);autoSave()"></textarea>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="clearAll()">Clear All</button>
+    <button class="btn btn-secondary" onclick="fillSample()">Fill with Sample Data</button>
+    <button class="btn btn-secondary" onclick="openImport()">⬆ Load from File</button>
+    <button class="btn btn-secondary" onclick="openExport()">⬇ Save to File…</button>
+    <button class="btn btn-primary" onclick="saveData()">Save to Browser</button>
+  </div>
+</div>
+
+<!-- Inclusion criteria info modal -->
+<div class="info-modal-bd" id="incl-info-modal">
+  <div class="info-modal-box">
+    <h3>&#x24D8;&nbsp;&nbsp;Inclusion Criteria — Additional Information</h3>
+    <p>Using FHIR, Inclusion Criteria may be expressed in machine processable terms beyond the M11 specification.</p>
+    <div style="display:flex;justify-content:flex-end;">
+      <button class="btn btn-primary" onclick="document.getElementById('incl-info-modal').style.display='none'">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Exclusion criteria info modal -->
+<div class="info-modal-bd" id="excl-info-modal">
+  <div class="info-modal-box">
+    <h3>&#x24D8;&nbsp;&nbsp;Exclusion Criteria — Additional Information</h3>
+    <p>Using FHIR, Exclusion Criteria may be expressed in machine processable terms beyond the M11 specification.</p>
+    <div style="display:flex;justify-content:flex-end;">
+      <button class="btn btn-primary" onclick="document.getElementById('excl-info-modal').style.display='none'">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Export modal -->
+<div class="modal-bd" id="exp-modal">
+  <div class="modal-box">
+    <h2>Save Data to File</h2>
+    <label class="fl">File name</label>
+    <input type="text" id="exp-fname" value="section5_data">
+    <label class="fl">Format</label>
+    <div class="fmt-row">
+      <label><input type="radio" name="efmt" value="json" checked> JSON</label>
+      <label><input type="radio" name="efmt" value="csv"> CSV</label>
+      <label><input type="radio" name="efmt" value="txt"> Plain Text</label>
+    </div>
+    <div class="mbr">
+      <button class="btn btn-secondary" onclick="closeExport()">Cancel</button>
+      <button class="btn btn-primary" onclick="doExport()">Download</button>
+    </div>
+  </div>
+</div>
+
+<!-- Required fields confirm modal -->
+<div class="modal-bd" id="req-modal">
+  <div class="modal-box">
+    <h2 style="color:#c00;">Incomplete Required Fields</h2>
+    <p id="req-modal-msg" style="font-size:10.5pt;margin-bottom:20px;line-height:1.5;"></p>
+    <div class="mbr">
+      <button class="btn btn-secondary" onclick="document.getElementById('req-modal').style.display='none';pendingAction=null;">Cancel</button>
+      <button class="btn btn-primary" style="background:#c00;" onclick="forceSave()">Save Anyway</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="imp-input" accept=".json" style="display:none" onchange="doImport(event)">
+
+<div class="sbar">
+  <span>Section 5 – Data Entry &nbsp;|&nbsp; Hover field for ID &nbsp;|&nbsp; Grey = data entry &nbsp;|&nbsp; Red border = required</span>
+  <span id="sstat"></span>
+</div>
+
+<script>
+// ── Criteria row counters ─────────────────────────────────────────
+const critCounts = { incl: 0, excl: 0 };
+
+function addCritRow(tbodyId, prefix) {
+  critCounts[prefix]++;
+  const n = critCounts[prefix];
+  const tbody = document.getElementById(tbodyId);
+  const code     = prefix === 'incl' ? 'C25532' : 'C25370';
+  const secNum   = prefix === 'incl' ? '02' : '03';
+  const numFieldId = 'field_5_' + secNum + '_' + code + '_1_r' + n;
+  const valFieldId = 'field_5_' + secNum + '_' + code + '_r' + n;
+
+  const tr = tbody.insertRow();
+
+  // Column 1: row number — own field ID, editable, defaults to n
+  const tdN = tr.insertCell(); tdN.className = 'row-num';
+  const numWrap = document.createElement('div'); numWrap.className = 'field-wrap';
+  const numFid = document.createElement('span'); numFid.className = 'fid'; numFid.textContent = numFieldId;
+  const numInput = document.createElement('input');
+  numInput.type = 'text';
+  numInput.className = 'row-num-input';
+  numInput.id = numInput.title = numFieldId;
+  numInput.value = n;
+  numInput.dataset.req = 'required';
+  numInput.addEventListener('input', autoSave);
+  numWrap.appendChild(numFid); numWrap.appendChild(numInput);
+  tdN.appendChild(numWrap);
+
+  // Column 2: criterion text field
+  const tdV = tr.insertCell();
+  const wrap = document.createElement('div'); wrap.className = 'field-wrap';
+  const fidEl = document.createElement('span'); fidEl.className = 'fid'; fidEl.textContent = valFieldId;
+  const ta = document.createElement('textarea');
+  ta.className = 'fb'; ta.id = ta.title = valFieldId;
+  ta.placeholder = 'List conditions / diseases';
+  ta.rows = 2; ta.dataset.req = 'required';
+  ta.addEventListener('input', () => { autoResize(ta); chkField(ta); autoSave(); });
+  wrap.appendChild(fidEl); wrap.appendChild(ta);
+  tdV.appendChild(wrap);
+
+  return tr;
+}
+
+// Initialise with one row each
+addCritRow('incl-tbody', 'incl');
+addCritRow('excl-tbody', 'excl');
+
+// ── Alternate-1 group ─────────────────────────────────────────────
+const altFields = () => [...document.querySelectorAll('[data-req="alternate_1"]')];
+const altFirst  = () => document.querySelector('[data-alt-first="true"]');
+
+function handleAlt(changed) {
+  const first  = altFirst();
+  const others = altFields().filter(f => f !== first);
+  const firstHasVal  = first.value.trim() !== '';
+  const othersHaveVal = others.some(f => f.value.trim() !== '');
+
+  if (changed === first) {
+    others.forEach(f => {
+      if (firstHasVal) { f.classList.add('disabled'); f.value = ''; }
+      else             { f.classList.remove('disabled'); }
+    });
+  } else {
+    if (othersHaveVal) { first.classList.add('disabled'); first.value = ''; }
+    else               { first.classList.remove('disabled'); }
+  }
+  chkField(changed);
+}
+
+// ── Auto-resize ───────────────────────────────────────────────────
+function autoResize(el) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; }
+
+// ── Validation ────────────────────────────────────────────────────
+function chkField(ta) {
+  if (ta.dataset.req === 'required' && !ta.value.trim()) ta.classList.add('req-empty');
+  else ta.classList.remove('req-empty');
+}
+
+function validateAll() {
+  let ok = true;
+  document.querySelectorAll('textarea.fb[data-req="required"]').forEach(ta => {
+    chkField(ta);
+    if (!ta.value.trim()) ok = false;
+  });
+  return ok;
+}
+
+// ── Collect / apply ───────────────────────────────────────────────
+function collectData() {
+  const d = {};
+  document.querySelectorAll('textarea.fb[id]').forEach(el => { d[el.id] = el.value; });
+  // Save row number inputs by their proper field IDs
+  document.querySelectorAll('input.row-num-input[id]').forEach(el => { d[el.id] = el.value; });
+  // Store row counts for reload
+  d['__incl_rows'] = critCounts.incl;
+  d['__excl_rows'] = critCounts.excl;
+  return d;
+}
+
+function applyData(data) {
+  // Ensure enough criteria rows exist
+  const inclNeeded = parseInt(data['__incl_rows'] || 1);
+  const exclNeeded = parseInt(data['__excl_rows'] || 1);
+  while (critCounts.incl < inclNeeded) addCritRow('incl-tbody', 'incl');
+  while (critCounts.excl < exclNeeded) addCritRow('excl-tbody', 'excl');
+
+  Object.entries(data).forEach(([id, val]) => {
+    if (id.startsWith('__')) return;
+    const el = document.getElementById(id);
+    if (el) {
+      el.value = val;
+      if (el.tagName === 'TEXTAREA') { autoResize(el); chkField(el); }
+    }
+  });
+  // Re-run alternate logic
+  const first = altFirst();
+  if (first) {
+    const othersHaveVal = altFields().filter(f => f !== first).some(f => f.value.trim());
+    if (first.value.trim()) handleAlt(first);
+    else if (othersHaveVal) handleAlt(altFields().find(f => f !== first && f.value.trim()));
+  }
+}
+
+// ── Status ────────────────────────────────────────────────────────
+function setStat(msg, ms) {
+  const el = document.getElementById('sstat');
+  el.textContent = msg;
+  if (ms) setTimeout(() => el.textContent = '', ms);
+}
+
+// ── Save / load / clear ───────────────────────────────────────────
+let pendingAction = null;
+
+function showReqModal() {
+  const missing = [...document.querySelectorAll('textarea.fb.req-empty')].length;
+  document.getElementById('req-modal-msg').textContent =
+    missing + ' required field' + (missing !== 1 ? 's are' : ' is') +
+    ' empty (highlighted in red). Do you still want to save?';
+  document.getElementById('req-modal').style.display = 'flex';
+}
+
+function saveData() {
+  if (!validateAll()) { pendingAction = 'browser'; showReqModal(); return; }
+  doSave();
+}
+function doSave() {
+  localStorage.setItem('s5data', JSON.stringify(collectData()));
+  setStat('✓ Saved ' + new Date().toLocaleTimeString(), 3000);
+}
+function autoSave() { localStorage.setItem('s5data', JSON.stringify(collectData())); }
+
+function forceSave() {
+  document.getElementById('req-modal').style.display = 'none';
+  if (pendingAction === 'export') { pendingAction = null; showExportModal(); }
+  else { pendingAction = null; doSave(); }
+}
+
+function clearAll() {
+  if (!confirm('Clear all entered data?')) return;
+  // Remove extra criteria rows
+  ['incl-tbody','excl-tbody'].forEach(id => {
+    const tb = document.getElementById(id);
+    while (tb.rows.length > 1) tb.deleteRow(tb.rows.length - 1);
+  });
+  critCounts.incl = 1; critCounts.excl = 1;
+  // Clear remaining fields
+  document.querySelectorAll('textarea.fb').forEach(el => {
+    el.value = ''; el.style.height = '';
+    el.classList.remove('req-empty', 'disabled');
+  });
+  localStorage.removeItem('s5data');
+  setStat('Cleared', 2000);
+}
+
+function fillSample() {
+  document.querySelectorAll('textarea.fb').forEach(el => {
+    if (el.placeholder && !el.classList.contains('disabled')) {
+      el.value = el.placeholder; autoResize(el); el.classList.remove('req-empty');
+    }
+  });
+  autoSave();
+}
+
+// ── Export ────────────────────────────────────────────────────────
+function openExport() {
+  if (!validateAll()) { pendingAction = 'export'; showReqModal(); return; }
+  showExportModal();
+}
+function showExportModal() {
+  document.getElementById('exp-fname').value = 'section5_data_' + new Date().toISOString().slice(0,10);
+  document.getElementById('exp-modal').style.display = 'flex';
+  document.getElementById('exp-fname').focus();
+}
+function closeExport() { document.getElementById('exp-modal').style.display = 'none'; }
+function doExport() {
+  const data = collectData();
+  const fmt  = document.querySelector('input[name="efmt"]:checked').value;
+  const name = document.getElementById('exp-fname').value.trim() || 'section5_data';
+  let content, mime, ext;
+  if (fmt === 'json') { content = JSON.stringify(data, null, 2); mime = 'application/json'; ext = '.json'; }
+  else if (fmt === 'csv') {
+    const rows = [['field_id','value']];
+    Object.entries(data).forEach(([k,v]) => rows.push([k, '"' + v.replace(/"/g,'""') + '"']));
+    content = rows.map(r => r.join(',')).join('\n'); mime = 'text/csv'; ext = '.csv';
+  } else {
+    content = Object.entries(data).map(([k,v]) => k + ':\n' + v).join('\n\n'); mime = 'text/plain'; ext = '.txt';
+  }
+  const a = document.createElement('a');
+  a.href = 'data:' + mime + ';charset=utf-8,' + encodeURIComponent(content);
+  a.download = name + ext;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  closeExport();
+  setStat('⬇ Downloaded ' + name + ext, 4000);
+}
+document.getElementById('exp-modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('exp-modal')) closeExport();
+});
+
+// ── Import ────────────────────────────────────────────────────────
+function openImport() { document.getElementById('imp-input').value = ''; document.getElementById('imp-input').click(); }
+function doImport(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try { applyData(JSON.parse(ev.target.result)); autoSave(); setStat('⬆ Loaded from ' + file.name, 4000); }
+    catch(err) { alert('Could not read file — please use a JSON file exported from this form.'); }
+  };
+  reader.readAsText(file);
+}
+
+// ── Info modal backdrop close ─────────────────────────────────────
+document.getElementById('incl-info-modal').addEventListener('click', function(e) {
+  if (e.target === this) this.style.display = 'none';
+});
+document.getElementById('excl-info-modal').addEventListener('click', function(e) {
+  if (e.target === this) this.style.display = 'none';
+});
+
+// ── Init ──────────────────────────────────────────────────────────
+const saved = localStorage.getItem('s5data');
+if (saved) { try { applyData(JSON.parse(saved)); } catch(e) {} }
+</script>
+</body>
+</html>

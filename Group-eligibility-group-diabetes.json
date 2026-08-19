@@ -1,0 +1,42 @@
+{
+  "resourceType": "Group",
+  "id": "eligibility-group-diabetes",
+  "characteristic": [
+    {
+      "durationDuration": {
+        "value": 5,
+        "comparator": ">=",
+        "code": "a",
+        "system": "http://unitsofmeasure.org",
+        "unit": "years"
+      },
+      "code": {
+        "coding": [
+          {
+            "code": "64572001",
+            "system": "http://snomed.info/sct",
+            "display": "Disease (disorder)"
+          }
+        ]
+      },
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "code": "44054006",
+            "system": "http://snomed.info/sct",
+            "display": "Diabetes mellitus type 2 (disorder)"
+          }
+        ]
+      },
+      "exclude": false,
+      "description": "history of type 2 diabetes lasting at least 5 years"
+    }
+  ],
+  "name": "Eligibility Criteria - Diabetes",
+  "title": "Elgibility Criteria covering Diabetes for greater than 5 years",
+  "status": "active",
+  "description": "Patients with a history of type 2 diabetes lasting at least 5 years",
+  "type": "person",
+  "membership": "definitional",
+  "combinationMethod": "all-of"
+}

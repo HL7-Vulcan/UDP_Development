@@ -1,0 +1,50 @@
+{
+  "resourceType": "ResearchStudy",
+  "id": "ResearchStudy-Composition-M11Section05",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-research-study-profile"
+    ]
+  },
+  "identifier": [
+    {
+      "type": {
+        "text": "Sponsor Identifier"
+      },
+      "system": "https://exemplarSponsor.com/sponsor-identifier",
+      "value": "ABC-123"
+    }
+  ],
+  "extension": [
+    {
+      "extension": [
+        {
+          "url": "versionDate",
+          "valueDate": "2017-10-01"
+        },
+        {
+          "url": "originalProtocol",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C218485",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "Protocol Not Amended"
+              }
+            ]
+          }
+        }
+      ],
+      "url": "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-research-study"
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/narrative-elements",
+      "valueReference": {
+        "reference": "Composition/Narrative-Composition-M11Section05"
+      }
+    }
+  ],
+  "status": "active",
+  "version": "(a)",
+  "title": "Illustration of Assembling Narrative Sections"
+}

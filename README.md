@@ -6,6 +6,10 @@
 
 2026-08-18 Updated mapping and examples for section 04
 
+2026-08-19 Updated mapping, examples and narrative structure for section 05
+
+
+
 ## Files
 
 This should list the files currently in this repository and their purpose.  This list is a guide - it is not guaranteed to be perfect!  
@@ -26,10 +30,21 @@ This should list the files currently in this repository and their purpose.  This
 | inst - ResearchStudy Section 03.fsh                       | FSH source for example 3 wrapper                             |
 | ResearchStudy-inst-ResearchStudy-Section-03-00.json       | Example file for section 03 content                          |
 | Composition-Narrative-Composition-per-M11-Section-3       | JSON produced from example 3                                 |
-| Section 4.docx                                            | Sample Section 4 in word format                              |
+| Section 4.docx                                            |                                                              |
 | section_4_data_entry.html                                 | Sample Section 4 data entry app- operation as for section 3 plus some fields are alternates and are enabled/disabled appropriately |
 | section4_data_2026-08-18.json                             | Sample data from the the data entry app                      |
 | inst - ResearchStudy Composition Section 04.fsh           | FSH source for example 4 wrapper                             |
 | ResearchStudy-ResearchStudy-Composition-M11Section04.json | JSON produced from example 4 wrapper                         |
 | inst Composition Section 04.fsh                           | FSH source for example 4 composition                         |
 | Composition-Narrative-Composition-M11Section04.json       | JSON produced from example 4 composition                     |
+| Section 5.docx                                            | Sample Section 4 in word format                              |
+| section_5_data_entry.html                                 | Sample Section 5 data entry app- operation as for section 4 plus some fields carry an information button |
+| inst - ResearchStudy Composition Section 05.fsh           | FSH source for example 5 wrapper                             |
+| ResearchStudy-ResearchStudy-Composition-M11Section05.json | JSON produced from example 5 wrapper                         |
+| inst Composition Section 05.fsh                           | FSH source for example 5 composition                         |
+| Composition-Narrative-Composition-M11Section05.json       | JSON produced from example 5 composition                     |
+| M11NarrativeElement.fsh                                   | Revised narrative profile                                    |
+| ext-m11-composition-order.fsh                             | source for extension to composition for order of sections    |
+| inst - Eligibility.fsh                                    | eligibility groups example source                            |
+| Group-eligibility-group-age.json                          | eligibility group example                                    |
+| Group-eligibility-group-diabetes.json                     | eligibility group example                                    |
