@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Section 6 – Data Entry</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background:#e8e8e8; font-family:'Calibri',Arial,sans-serif; font-size:11pt; color:#000; padding:30px 20px 60px; }
+.page { background:#fff; width:794px; min-height:1123px; margin:0 auto; padding:72px 72px 80px; box-shadow:0 4px 24px rgba(0,0,0,0.18); }
+
+/* Headings */
+.h1 { font-family:'Times New Roman',Times,serif; font-size:14pt; font-weight:700; margin:0 0 18px; }
+.h2 { font-family:'Times New Roman',Times,serif; font-size:14pt; font-weight:700; margin:24px 0 10px; display:flex; align-items:center; gap:10px; }
+.h3 { font-family:'Times New Roman',Times,serif; font-size:12pt; font-weight:700; margin:18px 0 8px; }
+.h4 { font-family:'Times New Roman',Times,serif; font-size:12pt; font-weight:700; margin:14px 0 6px; display:flex; align-items:center; gap:10px; }
+
+/* Field wrapper */
+.field-wrap { position:relative; margin-bottom:10px; }
+.field-wrap:hover .fid { display:block; }
+.fid { display:none; position:absolute; top:-17px; left:0; background:#333; color:#fff; font-size:7.5pt; padding:1px 5px; border-radius:2px; white-space:nowrap; pointer-events:none; z-index:10; }
+
+textarea.fb {
+  display:block; width:100%;
+  background:#d0cece; color:#1a7a1a;
+  border:none; border-bottom:1.5px solid #999;
+  font-family:'Calibri',Arial,sans-serif; font-size:11pt;
+  line-height:1.4; padding:4px 6px;
+  outline:none; resize:none; overflow:hidden;
+}
+textarea.fb:focus { background:#bfbcbc; }
+textarea.fb::placeholder { color:#9a7ab5; font-style:italic; }
+textarea.fb.req-empty { border-bottom:2px solid #c00; background:#f5d0d0; }
+
+/* Conditional field styling */
+textarea.fb[data-req="conditional"] { border-bottom-style: dashed; }
+
+/* Intervention table */
+.intv-tbl { width:100%; border-collapse:collapse; margin:8px 0; font-size:9pt; table-layout:fixed; }
+.intv-tbl th { background:#404040; color:#fff; font-family:Arial,sans-serif; font-weight:700; font-size:8.5pt; padding:4px 4px; text-align:left; border:1px solid #555; word-wrap:break-word; }
+.intv-tbl td { border:1px solid #aaa; padding:2px 3px; vertical-align:top; }
+
+/* Green add button */
+.add-btn { background:#00B050; color:#fff; border:none; border-radius:3px; padding:4px 12px; font-size:10pt; cursor:pointer; font-family:'Calibri',Arial,sans-serif; white-space:nowrap; }
+.add-btn:hover { background:#008a3e; }
+
+/* Popout modal */
+#popout-modal {
+  display:none; position:fixed; inset:0; background:#fff;
+  z-index:500; flex-direction:column;
+}
+#popout-modal .popout-header {
+  background:#1f3864; color:#fff; padding:10px 18px;
+  display:flex; align-items:center; justify-content:space-between;
+  font-family:'Times New Roman',Times,serif; font-size:13pt; font-weight:700;
+}
+#popout-modal .popout-body {
+  flex:1; overflow:auto; padding:18px 24px;
+}
+#popout-modal .intv-tbl { font-size:9pt; table-layout:fixed; }
+#popout-modal .intv-tbl th { font-size:8.5pt; }
+.popout-btn { background:#5a7abf; color:#fff; border:none; border-radius:3px; padding:4px 12px; font-size:10pt; cursor:pointer; font-family:'Calibri',Arial,sans-serif; white-space:nowrap; }
+.popout-btn:hover { background:#3d5a9e; }
+
+/* Toolbar */
+.btn-row { display:flex; justify-content:flex-end; margin-top:32px; gap:10px; flex-wrap:wrap; }
+.btn { padding:7px 20px; border:none; border-radius:3px; font-size:10pt; font-family:inherit; cursor:pointer; }
+.btn-primary { background:#1f3864; color:#fff; } .btn-primary:hover { background:#162a4e; }
+.btn-secondary { background:#eee; color:#333; border:1px solid #ccc; } .btn-secondary:hover { background:#ddd; }
+
+/* Modals */
+.modal-bd { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:200; align-items:center; justify-content:center; }
+.modal-box { background:#fff; border-radius:6px; padding:28px 32px; width:380px; box-shadow:0 8px 40px rgba(0,0,0,0.25); font-family:'Calibri',Arial,sans-serif; }
+.modal-box h2 { font-size:13pt; font-weight:700; color:#1f3864; margin-bottom:16px; }
+.modal-box .fl { display:block; font-size:10pt; font-weight:700; margin-bottom:6px; }
+.modal-box input[type=text] { width:100%; border:1px solid #aaa; border-radius:3px; padding:6px 8px; font-family:inherit; font-size:10pt; margin-bottom:14px; outline:none; }
+.fmt-row { display:flex; gap:14px; margin-bottom:20px; }
+.fmt-row label { display:flex; align-items:center; gap:5px; font-size:10pt; cursor:pointer; }
+.mbr { display:flex; justify-content:flex-end; gap:10px; }
+
+/* Status bar */
+.sbar { position:fixed; bottom:0; left:0; right:0; background:#1f3864; color:#fff; font-size:9pt; padding:5px 18px; display:flex; justify-content:space-between; align-items:center; z-index:100; }
+#sstat { font-weight:600; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="h1">6.&nbsp;&nbsp;Trial Intervention and Concomitant Therapy</div>
+
+  <!-- Overview field + Intervention Table heading -->
+  <div class="field-wrap">
+    <span class="fid">field_6_01_C218747</span>
+    <textarea class="fb" id="field_6_01_C218747" data-req="required" rows="3"
+      placeholder="Enter EITHER description of the overview of trial interventions OR a heading for the optional table"
+      oninput="autoResize(this);chkField(this);autoSave()"></textarea>
+  </div>
+
+  <div class="h4">
+    Intervention Table
+    <button class="popout-btn" onclick="openPopout()">⤢ Pop-out</button>
+    <button class="add-btn" onclick="addIntvRow()">+ Add Row</button>
+  </div>
+
+  <table class="intv-tbl" id="intv-table">
+    <thead>
+      <tr>
+        <th>Arm Name</th>
+        <th>Arm Type</th>
+        <th>Intervention Name</th>
+        <th>Intervention Type</th>
+        <th>Pharmaceutical Dose Form</th>
+        <th>Dosage Strength(s)</th>
+        <th>Dosage Level(s)</th>
+        <th>Route of Administration</th>
+        <th>Regimen/Treatment Period/Vaccination Regimen</th>
+        <th>Use</th>
+        <th>IMP/NIMP</th>
+        <th>Sourcing</th>
+      </tr>
+    </thead>
+    <tbody id="intv-tbody"></tbody>
+  </table>
+
+  <!-- 6.1 Description of Investigational Trial Intervention -->
+  <div class="h2">6.1&nbsp;&nbsp;Description of Investigational Trial Intervention</div>
+  <div class="field-wrap">
+    <span class="fid">field_6_02_C218751</span>
+    <textarea class="fb" id="field_6_02_C218751" data-req="required" rows="3"
+      placeholder="Describe Investigational Trial Intervention"
+      oninput="autoResize(this);chkField(this);autoSave()"></textarea>
+  </div>
+
+  <!-- 6.2 Rationale -->
+  <div class="h2">6.2&nbsp;&nbsp;Rationale for Investigational Trial Intervention Dose and Regimen</div>
+  <div class="field-wrap">
+    <span class="fid">field_6_03_C218752</span>
+    <textarea class="fb" id="field_6_03_C218752" data-req="required" rows="3"
+      placeholder="Describe Rationale for Investigational Trial Intervention Dose and Regimen"
+      oninput="autoResize(this);chkField(this);autoSave()"></textarea>
+  </div>
+
+  <!-- 6.3 Administration -->
+  <div class="h2">6.3&nbsp;&nbsp;Investigational Trial Intervention Administration</div>
+  <div class="field-wrap">
+    <span class="fid">field_6_04_C218753</span>
+    <textarea class="fb" id="field_6_04_C218753" data-req="required" rows="3"
+      placeholder="Describe Investigational Trial Intervention Administration"
+      oninput="autoResize(this);chkField(this);autoSave()"></textarea>
+  </div>
+
+  <!-- 6.4 Dose Modification -->
+  <div class="h2">6.4&nbsp;&nbsp;Investigational Trial Intervention Dose Modification</div>
+  <div class="field-wrap">
+    <span class="fid">field_6_05_C218754</span>
+    <textarea class="fb" id="field_6_05_C218754" data-req="required" rows="3"
+      placeholder="Describe Investigational Trial Intervention Dose Modification"
+      oninput="autoResize(this);chkField(this);autoSave()"></textarea>
+  </div>
+
+  <!-- 6.5 Overdose -->
+  <div class="h2">6.5&nbsp;&nbsp;Management of Investigational Trial Intervention Overdose</div>
+  <div class="field-wrap">
+    <span class="fid">field_6_06_C218755</span>
+    <textarea class="fb" id="field_6_06_C218755" data-req="required" rows="3"
+      placeholder="Describe Management of Investigational Trial Intervention Overdose"
+      oninput="autoResize(this);chkField(this);autoSave()"></textarea>
+  </div>
+
+  <!-- 6.6 Preparation, Storage, Handling -->
+  <div class="h2">6.6&nbsp;&nbsp;Preparation, Storage, Handling and Accountability of Investigational Trial Intervention</div>
+
+  <div class="h3">6.6.1&nbsp;&nbsp;Preparation of Investigational Trial Intervention</div>
+  <div class="field-wrap">
+    <span class="fid">field_6_07_C176274</span>
+    <textarea class="fb" id="field_6_07_C176274" data-req="required" rows="3"
+      placeholder="Describe Preparation of Investigational Trial Intervention"
+      oninput="autoResize(this);chkField(this);autoSave()"></textarea>
+  </div>
+
+  <div class="h3">6.6.2&nbsp;&nbsp;Storage and Handling of Investigational Trial Intervention</div>
+  <div class="field-wrap">
+    <span class="fid">field_6_08_C115525</span>
+    <textarea class="fb" id="field_6_08_C115525" data-req="required" rows="3"
+      placeholder="Describe Storage and Handling of Investigational Trial Intervention"
+      oninput="autoResize(this);chkField(this);autoSave()"></textarea>
+  </div>
+
+  <div class="h3">6.6.3&nbsp;&nbsp;Accountability of Investigational Trial Intervention</div>
+  <div class="field-wrap">
+    <span class="fid">field_6_09_C176267</span>
+    <textarea class="fb" id="field_6_09_C176267" data-req="required" rows="3"
+      placeholder="Describe Accountability of Investigational Trial Intervention"
+      oninput="autoResize(this);chkField(this);autoSave()"></textarea>
+  </div>
+
+  <!-- 6.7 Assignment, Randomisation and Blinding -->
+  <div class="h2">6.7&nbsp;&nbsp;Investigational Trial Intervention Assignment, Randomisation and Blinding</div>
+
+  <div class="h3">6.7.1&nbsp;&nbsp;Participant Assignment to Investigational Trial Intervention</div>
+  <div class="field-wrap">
+    <span class="fid">field_6_10_C218756</span>
+    <textarea class="fb" id="field_6_10_C218756" data-req="required" rows="3"
+      placeholder="Describe Participant Assignment to Investigational Trial Intervention"
+      oninput="autoResize(this);chkField(this);autoSave()"></textarea>
+  </div>
+
+  <div class="h3">6.7.2&nbsp;&nbsp;Randomisation</div>
+  <div class="field-wrap">
+    <span class="fid">field_6_11_C25196</span>
+    <textarea class="fb" id="field_6_11_C25196" data-req="conditional" rows="3"
+      placeholder="Describe Randomisation"
+      oninput="autoResize(this);autoSave()"></textarea>
+  </div>
+
+  <div class="h3">6.7.3&nbsp;&nbsp;Measures to Maintain Blinding</div>
+  <div class="field-wrap">
+    <span class="fid">field_6_12_C189349</span>
+    <textarea class="fb" id="field_6_12_C189349" data-req="conditional" rows="3"
+      placeholder="Describe Measures to Maintain Blinding"
+      oninput="autoResize(this);autoSave()"></textarea>
+  </div>
+
+  <div class="h3">6.7.4&nbsp;&nbsp;Emergency Unblinding at the Site</div>
+  <div class="field-wrap">
+    <span class="fid">field_6_13_C218757</span>
+    <textarea class="fb" id="field_6_13_C218757" data-req="conditional" rows="3"
+      placeholder="Describe Emergency Unblinding at the Site"
+      oninput="autoResize(this);autoSave()"></textarea>
+  </div>
+
+  <!-- 6.8 Adherence -->
+  <div class="h2">6.8&nbsp;&nbsp;Investigational Trial Intervention Adherence</div>
+  <div class="field-wrap">
+    <span class="fid">field_6_14_C218758</span>
+    <textarea class="fb" id="field_6_14_C218758" data-req="required" rows="3"
+      placeholder="Describe Investigational Trial Intervention Adherence"
+      oninput="autoResize(this);chkField(this);autoSave()"></textarea>
+  </div>
+
+  <!-- 6.9 Noninvestigational -->
+  <div class="h2">6.9&nbsp;&nbsp;Description of Noninvestigational Trial Intervention</div>
+  <div class="field-wrap">
+    <span class="fid">field_6_15_C218759</span>
+    <textarea class="fb" id="field_6_15_C218759" data-req="required" rows="3"
+      placeholder="Describe Noninvestigational Trial Intervention"
+      oninput="autoResize(this);chkField(this);autoSave()"></textarea>
+  </div>
+
+  <div class="h3">6.9.1&nbsp;&nbsp;Background Trial Intervention</div>
+  <div class="field-wrap">
+    <span class="fid">field_6_16_C222329</span>
+    <textarea class="fb" id="field_6_16_C222329" data-req="conditional" rows="3"
+      placeholder="Describe Background Trial Intervention"
+      oninput="autoResize(this);autoSave()"></textarea>
+  </div>
+
+  <div class="h3">6.9.2&nbsp;&nbsp;Rescue Therapy</div>
+  <div class="field-wrap">
+    <span class="fid">field_6_17_C222330</span>
+    <textarea class="fb" id="field_6_17_C222330" data-req="conditional" rows="3"
+      placeholder="Describe Rescue Therapy"
+      oninput="autoResize(this);autoSave()"></textarea>
+  </div>
+
+  <div class="h3">6.9.3&nbsp;&nbsp;Other Noninvestigational Trial Intervention</div>
+  <div class="field-wrap">
+    <span class="fid">field_6_18_C218761</span>
+    <textarea class="fb" id="field_6_18_C218761" data-req="conditional" rows="3"
+      placeholder="Describe Other Noninvestigational Trial Intervention"
+      oninput="autoResize(this);autoSave()"></textarea>
+  </div>
+
+  <!-- 6.10 Concomitant Therapy -->
+  <div class="h2">6.10&nbsp;&nbsp;Concomitant Therapy</div>
+  <div class="field-wrap">
+    <span class="fid">field_6_19_C53630</span>
+    <textarea class="fb" id="field_6_19_C53630" data-req="required" rows="3"
+      placeholder="Describe Concomitant Therapy"
+      oninput="autoResize(this);chkField(this);autoSave()"></textarea>
+  </div>
+
+  <div class="h3">6.10.1&nbsp;&nbsp;Prohibited Concomitant Therapy</div>
+  <div class="field-wrap">
+    <span class="fid">field_6_20_C218762</span>
+    <textarea class="fb" id="field_6_20_C218762" data-req="conditional" rows="3"
+      placeholder="Describe Prohibited Concomitant Therapy"
+      oninput="autoResize(this);autoSave()"></textarea>
+  </div>
+
+  <div class="h3">6.10.2&nbsp;&nbsp;Permitted Concomitant Therapy</div>
+  <div class="field-wrap">
+    <span class="fid">field_6_21_C218763</span>
+    <textarea class="fb" id="field_6_21_C218763" data-req="conditional" rows="3"
+      placeholder="Describe Permitted Concomitant Therapy"
+      oninput="autoResize(this);autoSave()"></textarea>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="clearAll()">Clear All</button>
+    <button class="btn btn-secondary" onclick="fillSample()">Fill with Sample Data</button>
+    <button class="btn btn-secondary" onclick="openImport()">⬆ Load from File</button>
+    <button class="btn btn-secondary" onclick="openExport()">⬇ Save to File…</button>
+    <button class="btn btn-primary" onclick="saveData()">Save to Browser</button>
+  </div>
+</div>
+
+<!-- Popout modal -->
+<div id="popout-modal">
+  <div class="popout-header">
+    <span>Intervention Table</span>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <button class="add-btn" onclick="addIntvRow()">+ Add Row</button>
+      <button class="btn btn-secondary" onclick="closePopout()" style="padding:4px 14px;">✕ Close</button>
+    </div>
+  </div>
+  <div class="popout-body">
+    <table class="intv-tbl" id="intv-table-popout">
+      <thead>
+        <tr>
+          <th>Arm Name</th>
+          <th>Arm Type</th>
+          <th>Intervention Name</th>
+          <th>Intervention Type</th>
+          <th>Pharmaceutical Dose Form</th>
+          <th>Dosage Strength(s)</th>
+          <th>Dosage Level(s)</th>
+          <th>Route of Administration</th>
+          <th>Regimen/Treatment Period/Vaccination Regimen</th>
+          <th>Use</th>
+          <th>IMP/NIMP</th>
+          <th>Sourcing</th>
+        </tr>
+      </thead>
+    </table>
+    <p style="font-size:9pt;color:#555;margin-top:8px;">The table body is shared with the main page — changes here are reflected there.</p>
+  </div>
+</div>
+
+<!-- Export modal -->
+<div class="modal-bd" id="exp-modal">
+  <div class="modal-box">
+    <h2>Save Data to File</h2>
+    <label class="fl">File name</label>
+    <input type="text" id="exp-fname" value="section6_data">
+    <label class="fl">Format</label>
+    <div class="fmt-row">
+      <label><input type="radio" name="efmt" value="json" checked> JSON</label>
+      <label><input type="radio" name="efmt" value="csv"> CSV</label>
+      <label><input type="radio" name="efmt" value="txt"> Plain Text</label>
+    </div>
+    <div class="mbr">
+      <button class="btn btn-secondary" onclick="closeExport()">Cancel</button>
+      <button class="btn btn-primary" onclick="doExport()">Download</button>
+    </div>
+  </div>
+</div>
+
+<!-- Required fields confirm modal -->
+<div class="modal-bd" id="req-modal">
+  <div class="modal-box">
+    <h2 style="color:#c00;">Incomplete Required Fields</h2>
+    <p id="req-modal-msg" style="font-size:10.5pt;margin-bottom:20px;line-height:1.5;"></p>
+    <div class="mbr">
+      <button class="btn btn-secondary" onclick="document.getElementById('req-modal').style.display='none';pendingAction=null;">Cancel</button>
+      <button class="btn btn-primary" style="background:#c00;" onclick="forceSave()">Save Anyway</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="imp-input" accept=".json" style="display:none" onchange="doImport(event)">
+
+<div class="sbar">
+  <span>Section 6 – Data Entry &nbsp;|&nbsp; Hover field for ID &nbsp;|&nbsp; Grey = data entry &nbsp;|&nbsp; Red border = required &nbsp;|&nbsp; Dashed border = conditional</span>
+  <span id="sstat"></span>
+</div>
+
+<script>
+// ── Intervention table columns ────────────────────────────────────
+const INTV_COLS = [
+  { code:'C93729',  ph:'Enter arm name' },
+  { code:'C172457', ph:'Select Arm Type' },
+  { code:'C177930', ph:'Select Nonproprietary Name or Sponsor Investigational Product Code' },
+  { code:'C98747',  ph:'Select intervention type' },
+  { code:'C42636',  ph:'Select pharmaceutical dose form' },
+  { code:'C142517', ph:'Enter dosage strength(s)' },
+  { code:'C94394',  ph:'Enter dosage level(s)' },
+  { code:'C38114',  ph:'Select route of administration' },
+  { code:'C15697',  ph:'Describe Regimen/Treatment Period/Vaccination Regimen' },
+  { code:'C218748', ph:'Select use' },
+  { code:'C218749', ph:'Select IMP or NIMP' },
+  { code:'C218750', ph:'Select sourcing' },
+];
+
+let intvRowCount = 0;
+
+function addIntvRow() {
+  intvRowCount++;
+  const n = intvRowCount;
+  const tbody = document.getElementById('intv-tbody');
+  const tr = tbody.insertRow();
+
+  INTV_COLS.forEach((col, ci) => {
+    const fieldId = 'field_6_tbl_r' + n + '_' + col.code;
+    const td = tr.insertCell();
+    const wrap = document.createElement('div'); wrap.className = 'field-wrap';
+    const fidEl = document.createElement('span'); fidEl.className = 'fid'; fidEl.textContent = fieldId;
+    const ta = document.createElement('textarea');
+    ta.className = 'fb'; ta.id = ta.title = fieldId;
+    ta.placeholder = col.ph;
+    ta.rows = 2; ta.dataset.req = 'optional';
+    ta.addEventListener('input', () => { autoResize(ta); autoSave(); });
+    wrap.appendChild(fidEl); wrap.appendChild(ta);
+    td.appendChild(wrap);
+  });
+  return tr;
+}
+
+// Start with one row
+addIntvRow();
+
+// ── Auto-resize ───────────────────────────────────────────────────
+function autoResize(el) { el.style.height='auto'; el.style.height=el.scrollHeight+'px'; }
+
+// ── Validation ────────────────────────────────────────────────────
+function chkField(ta) {
+  if (ta.dataset.req === 'required' && !ta.value.trim()) ta.classList.add('req-empty');
+  else ta.classList.remove('req-empty');
+}
+
+function validateAll() {
+  let ok = true;
+  document.querySelectorAll('textarea.fb[data-req="required"]').forEach(ta => {
+    chkField(ta);
+    if (!ta.value.trim()) ok = false;
+  });
+  return ok;
+}
+
+// ── Collect / apply ───────────────────────────────────────────────
+function collectData() {
+  const d = {};
+  document.querySelectorAll('textarea.fb[id]').forEach(el => { d[el.id] = el.value; });
+  d['__intv_rows'] = intvRowCount;
+  return d;
+}
+
+function applyData(data) {
+  const needed = parseInt(data['__intv_rows'] || 1);
+  while (intvRowCount < needed) addIntvRow();
+  Object.entries(data).forEach(([id, val]) => {
+    if (id.startsWith('__')) return;
+    const el = document.getElementById(id);
+    if (el) { el.value = val; autoResize(el); chkField(el); }
+  });
+}
+
+// ── Status ────────────────────────────────────────────────────────
+function setStat(msg, ms) {
+  const el = document.getElementById('sstat');
+  el.textContent = msg;
+  if (ms) setTimeout(() => el.textContent = '', ms);
+}
+
+// ── Save / load / clear ───────────────────────────────────────────
+let pendingAction = null;
+
+function showReqModal() {
+  const missing = [...document.querySelectorAll('textarea.fb.req-empty')].length;
+  document.getElementById('req-modal-msg').textContent =
+    missing + ' required field' + (missing !== 1 ? 's are' : ' is') +
+    ' empty (highlighted in red). Do you still want to save?';
+  document.getElementById('req-modal').style.display = 'flex';
+}
+
+function saveData() {
+  if (!validateAll()) { pendingAction = 'browser'; showReqModal(); return; }
+  doSave();
+}
+function doSave() {
+  localStorage.setItem('s6data', JSON.stringify(collectData()));
+  setStat('✓ Saved ' + new Date().toLocaleTimeString(), 3000);
+}
+function autoSave() { localStorage.setItem('s6data', JSON.stringify(collectData())); }
+
+function forceSave() {
+  document.getElementById('req-modal').style.display = 'none';
+  if (pendingAction === 'export') { pendingAction = null; showExportModal(); }
+  else { pendingAction = null; doSave(); }
+}
+
+function clearAll() {
+  if (!confirm('Clear all entered data?')) return;
+  const tbody = document.getElementById('intv-tbody');
+  while (tbody.rows.length > 1) tbody.deleteRow(tbody.rows.length - 1);
+  intvRowCount = 1;
+  document.querySelectorAll('textarea.fb').forEach(el => {
+    el.value = ''; el.style.height = ''; el.classList.remove('req-empty');
+  });
+  localStorage.removeItem('s6data');
+  setStat('Cleared', 2000);
+}
+
+function fillSample() {
+  document.querySelectorAll('textarea.fb').forEach(el => {
+    if (el.placeholder) { el.value = el.placeholder; autoResize(el); el.classList.remove('req-empty'); }
+  });
+  autoSave();
+}
+
+// ── Export ────────────────────────────────────────────────────────
+function openExport() {
+  if (!validateAll()) { pendingAction = 'export'; showReqModal(); return; }
+  showExportModal();
+}
+function showExportModal() {
+  document.getElementById('exp-fname').value = 'section6_data_' + new Date().toISOString().slice(0,10);
+  document.getElementById('exp-modal').style.display = 'flex';
+  document.getElementById('exp-fname').focus();
+}
+function closeExport() { document.getElementById('exp-modal').style.display = 'none'; }
+function doExport() {
+  const data = collectData();
+  const fmt  = document.querySelector('input[name="efmt"]:checked').value;
+  const name = document.getElementById('exp-fname').value.trim() || 'section6_data';
+  let content, mime, ext;
+  if (fmt === 'json') { content = JSON.stringify(data, null, 2); mime = 'application/json'; ext = '.json'; }
+  else if (fmt === 'csv') {
+    const rows = [['field_id','value']];
+    Object.entries(data).forEach(([k,v]) => rows.push([k, '"' + v.replace(/"/g,'""') + '"']));
+    content = rows.map(r => r.join(',')).join('\n'); mime = 'text/csv'; ext = '.csv';
+  } else {
+    content = Object.entries(data).map(([k,v]) => k + ':\n' + v).join('\n\n'); mime = 'text/plain'; ext = '.txt';
+  }
+  const a = document.createElement('a');
+  a.href = 'data:' + mime + ';charset=utf-8,' + encodeURIComponent(content);
+  a.download = name + ext;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  closeExport();
+  setStat('⬇ Downloaded ' + name + ext, 4000);
+}
+document.getElementById('exp-modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('exp-modal')) closeExport();
+});
+
+// ── Import ────────────────────────────────────────────────────────
+function openImport() { document.getElementById('imp-input').value = ''; document.getElementById('imp-input').click(); }
+function doImport(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try { applyData(JSON.parse(ev.target.result)); autoSave(); setStat('⬆ Loaded from ' + file.name, 4000); }
+    catch(err) { alert('Could not read file — please use a JSON file exported from this form.'); }
+  };
+  reader.readAsText(file);
+}
+
+// ── Popout ───────────────────────────────────────────────────────
+function openPopout() {
+  // Move the shared tbody into the popout table
+  const tbody = document.getElementById('intv-tbody');
+  const popoutTbl = document.getElementById('intv-table-popout');
+  popoutTbl.appendChild(tbody);
+  document.getElementById('popout-modal').style.display = 'flex';
+}
+function closePopout() {
+  // Move tbody back to the inline table
+  const tbody = document.getElementById('intv-tbody');
+  const mainTbl = document.getElementById('intv-table');
+  mainTbl.appendChild(tbody);
+  document.getElementById('popout-modal').style.display = 'none';
+}
+
+// ── Init ──────────────────────────────────────────────────────────
+const saved = localStorage.getItem('s6data');
+if (saved) { try { applyData(JSON.parse(saved)); } catch(e) {} }
+</script>
+</body>
+</html>

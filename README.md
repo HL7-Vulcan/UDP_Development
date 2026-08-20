@@ -8,6 +8,8 @@
 
 2026-08-19 Updated mapping, examples and narrative structure for section 05
 
+2026-08-20 Stated on section 06 - document and app
+
 
 
 ## Files
@@ -37,7 +39,7 @@ This should list the files currently in this repository and their purpose.  This
 | ResearchStudy-ResearchStudy-Composition-M11Section04.json | JSON produced from example 4 wrapper                         |
 | inst Composition Section 04.fsh                           | FSH source for example 4 composition                         |
 | Composition-Narrative-Composition-M11Section04.json       | JSON produced from example 4 composition                     |
-| Section 5.docx                                            | Sample Section 4 in word format                              |
+| Section 5.docx                                            | Sample Section 5 in word format                              |
 | section_5_data_entry.html                                 | Sample Section 5 data entry app- operation as for section 4 plus some fields carry an information button |
 | inst - ResearchStudy Composition Section 05.fsh           | FSH source for example 5 wrapper                             |
 | ResearchStudy-ResearchStudy-Composition-M11Section05.json | JSON produced from example 5 wrapper                         |
@@ -48,3 +50,5 @@ This should list the files currently in this repository and their purpose.  This
 | inst - Eligibility.fsh                                    | eligibility groups example source                            |
 | Group-eligibility-group-age.json                          | eligibility group example                                    |
 | Group-eligibility-group-diabetes.json                     | eligibility group example                                    |
+| Section 6.docx                                            | Sample Section 6 in word format                              |
+| section_6_data_entry.html                                 | Sample Section 6 data entry app- operation as before plus pop-out functionality to make the table useable |
