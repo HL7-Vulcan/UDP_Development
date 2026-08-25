@@ -1,0 +1,112 @@
+{
+  "resourceType": "ActivityDefinition",
+  "id": "intervention-table",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-intervention-table"
+    ]
+  },
+  "extension": [
+    {
+      "extension": [
+        {
+          "url": "armType",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C174266",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "Experimental Arm"
+              }
+            ]
+          }
+        },
+        {
+          "url": "interventionType",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C1909",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "Drug"
+              }
+            ]
+          }
+        },
+        {
+          "url": "dosageStrength",
+          "valueString": "exoticillin 100micrograms/dose"
+        },
+        {
+          "url": "dosageLevels",
+          "valueString": "undefined"
+        },
+        {
+          "url": "regimen",
+          "valueString": "3 times daily"
+        },
+        {
+          "url": "use",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C41161",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "Experimental Intervention"
+              }
+            ]
+          }
+        },
+        {
+          "url": "imp-nimp",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C202579",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "IMP"
+              }
+            ]
+          }
+        },
+        {
+          "url": "sourcing",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C215659",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "Centrally Sourced"
+              }
+            ]
+          }
+        }
+      ],
+      "url": "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-intervention"
+    }
+  ],
+  "dosage": [
+    {
+      "route": {
+        "coding": [
+          {
+            "code": "C38216",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "Inhalation Route of Administration"
+          }
+        ]
+      }
+    }
+  ],
+  "status": "draft",
+  "title": "Treatment",
+  "productCodeableConcept": {
+    "coding": [
+      {
+        "code": "EX2015/03",
+        "system": "https://exemplarSponsor.com/sponsor-identifier",
+        "display": "exoticillin 100micrograms/dose dry powder inhaler"
+      }
+    ]
+  }
+}

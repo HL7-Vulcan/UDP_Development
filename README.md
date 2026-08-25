@@ -8,7 +8,9 @@
 
 2026-08-19 Updated mapping, examples and narrative structure for section 05
 
-2026-08-20 Stated on section 06 - document and app
+2026-08-20 Started on section 06 - document and app
+
+2026-08-25 Updated mapping, examples and narrative structure for section 06
 
 
 
@@ -19,6 +21,7 @@ This should list the files currently in this repository and their purpose.  This
 | File                                                      | Comment                                                      |
 | --------------------------------------------------------- | ------------------------------------------------------------ |
 | M11 to FHIR Mapping vv.rr.xslx                            | Mapping spreadsheet - the highest version/release is the latest |
+| claude data entry app section xx                          | Multiple files named by section                              |
 | M11_to_FHIR_R6.fml                                        | FHIR Mapping language map of M11 to FHIR                     |
 | section 1.docx                                            | Sample Section 1 in word format                              |
 | section_1_data_entry.html                                 | Sample Section 1 data entry app                              |
@@ -52,3 +55,12 @@ This should list the files currently in this repository and their purpose.  This
 | Group-eligibility-group-diabetes.json                     | eligibility group example                                    |
 | Section 6.docx                                            | Sample Section 6 in word format                              |
 | section_6_data_entry.html                                 | Sample Section 6 data entry app- operation as before plus pop-out functionality to make the table useable |
+| inst - ResearchStudy Composition Section 06.fsh           | FSH source for example 6 wrapper                             |
+| ResearchStudy-ResearchStudy-Composition-M11Section06.json | JSON produced from example 6 wrapper                         |
+| inst Composition Section 06.fsh                           | FSH source for example 6 composition                         |
+| Composition-Narrative-Composition-M11Section06.json       | JSON produced from example 6 composition                     |
+| inst - product.fsh                                        | FSH source for intervention product                          |
+| MedicinalProductDefinition-medProd06.json                 | json for the intervention product (this is not working correctly due to FHIR R5 and R6 differences) |
+| inst - Intervention table.fsh                             | FSH source for one row intervention table for section 6      |
+| ActivityDefinition-intervention-table.json                | json for intervention table                                  |
+|                                                           |                                                              |

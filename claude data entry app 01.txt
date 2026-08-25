@@ -1,0 +1,4 @@
+I want a data entry app.  It will have a single page and the layout of the page must match the appearance of a MS Word docx file I have.  The fixed text is all in black and I have sample data in the fields in purple.  The sample data should become data capture fields called field_2_01, field_2_02 etc
+Provide a button to clear all the data entry fields
+Provide a button to save the data to a local file of my chosing in one of JSON, CSV or Plain Text
+Provide a button to reload data that has been saved

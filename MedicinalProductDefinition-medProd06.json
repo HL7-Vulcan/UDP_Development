@@ -1,0 +1,54 @@
+{
+  "resourceType": "MedicinalProductDefinition",
+  "id": "medProd06",
+  "identifier": [
+    {
+      "type": {
+        "coding": [
+          {
+            "code": "C218675",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "Sponsor's Investigational Product Code"
+          }
+        ]
+      },
+      "system": "https://exemplarSponsor.com/sponsor-identifier",
+      "value": "EX2015/03"
+    }
+  ],
+  "name": [
+    {
+      "productName": "exoticillin 100micrograms/dose dry powder inhaler",
+      "type": {
+        "coding": [
+          {
+            "code": "C97054",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "Nonproprietary Name(s)"
+          }
+        ]
+      }
+    },
+    {
+      "productName": "Exotex 100 Inhaler",
+      "type": {
+        "coding": [
+          {
+            "code": "C71898",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "Proprietary Name(s)"
+          }
+        ]
+      }
+    }
+  ],
+  "combinedPharmaceuticalDoseForm": {
+    "coding": [
+      {
+        "code": "C91139",
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+        "display": "Powder Inhaler Dosage Form"
+      }
+    ]
+  }
+}
