@@ -12,7 +12,7 @@
 
 2026-08-25 Updated mapping, examples and narrative structure for section 06
 
-2026-08-26 Updated mapping, examples and narrative structure for section 07
+2026-08-26 Updated mapping, examples and narrative structure for sections 07 and 08
 
 ## Files
 
@@ -69,7 +69,10 @@ This should list the files currently in this repository and their purpose.  This
 | ResearchStudy-ResearchStudy-Composition-M11Section07.json | JSON produced from example 7 wrapper                         |
 | inst Composition Section 07.fsh                           | FSH source for example 7 composition                         |
 | Composition-Narrative-Composition-M11Section07.json       | JSON produced from example 7 composition                     |
-|                                                           |                                                              |
-|                                                           |                                                              |
-|                                                           |                                                              |
-|                                                           |                                                              |
+| Section 8.docx                                            | Sample Section 8 in word format                              |
+| section_8_data_entry.html                                 | Sample Section 8 data entry app- operation as before         |
+| inst - ResearchStudy Composition Section 08.fsh           | FSH source for example 8 wrapper                             |
+| ResearchStudy-ResearchStudy-Composition-M11Section08.json | JSON produced from example 8 wrapper                         |
+| inst Composition Section 08.fsh                           | FSH source for example 8 composition                         |
+| Composition-Narrative-Composition-M11Section08.json       | JSON produced from example 8 composition                     |
+
