@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Section 7 – Data Entry</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background:#e8e8e8; font-family:'Calibri',Arial,sans-serif; font-size:11pt; color:#000; padding:30px 20px 60px; }
+.page { background:#fff; width:794px; min-height:1123px; margin:0 auto; padding:72px 72px 80px; box-shadow:0 4px 24px rgba(0,0,0,0.18); }
+
+/* Headings */
+.h1 { font-family:'Times New Roman',Times,serif; font-size:14pt; font-weight:700; margin:0 0 18px; }
+.h2 { font-family:'Times New Roman',Times,serif; font-size:14pt; font-weight:700; margin:24px 0 10px; }
+.h3 { font-family:'Times New Roman',Times,serif; font-size:12pt; font-weight:700; margin:18px 0 8px; }
+.h4 { font-family:'Times New Roman',Times,serif; font-size:12pt; font-weight:700; margin:14px 0 6px; }
+
+/* Field wrapper */
+.field-wrap { position:relative; margin-bottom:10px; }
+.field-wrap:hover .fid { display:block; }
+.fid { display:none; position:absolute; top:-17px; left:0; background:#333; color:#fff; font-size:7.5pt; padding:1px 5px; border-radius:2px; white-space:nowrap; pointer-events:none; z-index:10; }
+
+textarea.fb {
+  display:block; width:100%;
+  background:#d0cece; color:#1a7a1a;
+  border:none; border-bottom:1.5px solid #999;
+  font-family:'Calibri',Arial,sans-serif; font-size:11pt;
+  line-height:1.4; padding:4px 6px;
+  outline:none; resize:none; overflow:hidden;
+}
+textarea.fb:focus { background:#bfbcbc; }
+textarea.fb::placeholder { color:#9a7ab5; font-style:italic; }
+textarea.fb.req-empty { border-bottom:2px solid #c00; background:#f5d0d0; }
+textarea.fb[data-req="conditional"] { border-bottom-style:dashed; }
+
+/* Toolbar */
+.btn-row { display:flex; justify-content:flex-end; margin-top:32px; gap:10px; flex-wrap:wrap; }
+.btn { padding:7px 20px; border:none; border-radius:3px; font-size:10pt; font-family:inherit; cursor:pointer; }
+.btn-primary { background:#1f3864; color:#fff; } .btn-primary:hover { background:#162a4e; }
+.btn-secondary { background:#eee; color:#333; border:1px solid #ccc; } .btn-secondary:hover { background:#ddd; }
+
+/* Modals */
+.modal-bd { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:200; align-items:center; justify-content:center; }
+.modal-box { background:#fff; border-radius:6px; padding:28px 32px; width:380px; box-shadow:0 8px 40px rgba(0,0,0,0.25); font-family:'Calibri',Arial,sans-serif; }
+.modal-box h2 { font-size:13pt; font-weight:700; color:#1f3864; margin-bottom:16px; }
+.modal-box .fl { display:block; font-size:10pt; font-weight:700; margin-bottom:6px; }
+.modal-box input[type=text] { width:100%; border:1px solid #aaa; border-radius:3px; padding:6px 8px; font-family:inherit; font-size:10pt; margin-bottom:14px; outline:none; }
+.fmt-row { display:flex; gap:14px; margin-bottom:20px; }
+.fmt-row label { display:flex; align-items:center; gap:5px; font-size:10pt; cursor:pointer; }
+.mbr { display:flex; justify-content:flex-end; gap:10px; }
+
+/* Status bar */
+.sbar { position:fixed; bottom:0; left:0; right:0; background:#1f3864; color:#fff; font-size:9pt; padding:5px 18px; display:flex; justify-content:space-between; align-items:center; z-index:100; }
+#sstat { font-weight:600; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="h1">7.&nbsp;&nbsp;Participant Discontinuation of Trial Intervention and Discontinuation or Withdrawal from Trial</div>
+
+  <!-- 7.1 -->
+  <div class="h2">7.1&nbsp;&nbsp;Discontinuation of Trial Intervention for Individual Participants</div>
+
+  <div class="h3">7.1.1&nbsp;&nbsp;Permanent Discontinuation of Trial Intervention</div>
+  <div class="field-wrap">
+    <span class="fid">field_7_01_C218764</span>
+    <textarea class="fb" id="field_7_01_C218764" data-req="required" rows="3"
+      placeholder="Enter Permanent Discontinuation of Trial Intervention"
+      oninput="autoResize(this);chkField(this);autoSave()"></textarea>
+  </div>
+
+  <div class="h3">7.1.2&nbsp;&nbsp;Temporary Discontinuation of Trial Intervention</div>
+  <div class="field-wrap">
+    <span class="fid">field_7_02_C218765</span>
+    <textarea class="fb" id="field_7_02_C218765" data-req="required" rows="3"
+      placeholder="Enter Temporary Discontinuation of Trial Intervention"
+      oninput="autoResize(this);chkField(this);autoSave()"></textarea>
+  </div>
+
+  <div class="h3">7.1.3&nbsp;&nbsp;Rechallenge</div>
+  <div class="field-wrap">
+    <span class="fid">field_7_03_C218766</span>
+    <textarea class="fb" id="field_7_03_C218766" data-req="required" rows="3"
+      placeholder="Rechallenge"
+      oninput="autoResize(this);chkField(this);autoSave()"></textarea>
+  </div>
+
+  <!-- 7.2 -->
+  <div class="h2">7.2&nbsp;&nbsp;Participant Discontinuation or Withdrawal from the Trial</div>
+  <div class="field-wrap">
+    <span class="fid">field_7_04_C218767</span>
+    <textarea class="fb" id="field_7_04_C218767" data-req="required" rows="3"
+      placeholder="Enter Participant Discontinuation or Withdrawal from the Trial"
+      oninput="autoResize(this);chkField(this);autoSave()"></textarea>
+  </div>
+
+  <!-- 7.3 -->
+  <div class="h2">7.3&nbsp;&nbsp;Management of Loss to Follow-Up</div>
+  <div class="field-wrap">
+    <span class="fid">field_7_05_C218768</span>
+    <textarea class="fb" id="field_7_05_C218768" data-req="required" rows="3"
+      placeholder="Enter Management of Loss to Follow-Up"
+      oninput="autoResize(this);chkField(this);autoSave()"></textarea>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="clearAll()">Clear All</button>
+    <button class="btn btn-secondary" onclick="fillSample()">Fill with Sample Data</button>
+    <button class="btn btn-secondary" onclick="openImport()">⬆ Load from File</button>
+    <button class="btn btn-secondary" onclick="openExport()">⬇ Save to File…</button>
+    <button class="btn btn-primary" onclick="saveData()">Save to Browser</button>
+  </div>
+</div>
+
+<!-- Export modal -->
+<div class="modal-bd" id="exp-modal">
+  <div class="modal-box">
+    <h2>Save Data to File</h2>
+    <label class="fl">File name</label>
+    <input type="text" id="exp-fname" value="section7_data">
+    <label class="fl">Format</label>
+    <div class="fmt-row">
+      <label><input type="radio" name="efmt" value="json" checked> JSON</label>
+      <label><input type="radio" name="efmt" value="csv"> CSV</label>
+      <label><input type="radio" name="efmt" value="txt"> Plain Text</label>
+    </div>
+    <div class="mbr">
+      <button class="btn btn-secondary" onclick="closeExport()">Cancel</button>
+      <button class="btn btn-primary" onclick="doExport()">Download</button>
+    </div>
+  </div>
+</div>
+
+<!-- Required fields confirm modal -->
+<div class="modal-bd" id="req-modal">
+  <div class="modal-box">
+    <h2 style="color:#c00;">Incomplete Required Fields</h2>
+    <p id="req-modal-msg" style="font-size:10.5pt;margin-bottom:20px;line-height:1.5;"></p>
+    <div class="mbr">
+      <button class="btn btn-secondary" onclick="document.getElementById('req-modal').style.display='none';pendingAction=null;">Cancel</button>
+      <button class="btn btn-primary" style="background:#c00;" onclick="forceSave()">Save Anyway</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="imp-input" accept=".json" style="display:none" onchange="doImport(event)">
+
+<div class="sbar">
+  <span>Section 7 – Data Entry &nbsp;|&nbsp; Hover field for ID &nbsp;|&nbsp; Grey = data entry &nbsp;|&nbsp; Red border = required</span>
+  <span id="sstat"></span>
+</div>
+
+<script>
+function autoResize(el) { el.style.height='auto'; el.style.height=el.scrollHeight+'px'; }
+
+function chkField(ta) {
+  if (ta.dataset.req === 'required' && !ta.value.trim()) ta.classList.add('req-empty');
+  else ta.classList.remove('req-empty');
+}
+
+function validateAll() {
+  let ok = true;
+  document.querySelectorAll('textarea.fb[data-req="required"]').forEach(ta => {
+    chkField(ta);
+    if (!ta.value.trim()) ok = false;
+  });
+  return ok;
+}
+
+function collectData() {
+  const d = {};
+  document.querySelectorAll('textarea.fb[id]').forEach(el => { d[el.id] = el.value; });
+  return d;
+}
+
+function applyData(data) {
+  Object.entries(data).forEach(([id, val]) => {
+    const el = document.getElementById(id);
+    if (el) { el.value = val; autoResize(el); chkField(el); }
+  });
+}
+
+function setStat(msg, ms) {
+  const el = document.getElementById('sstat');
+  el.textContent = msg;
+  if (ms) setTimeout(() => el.textContent = '', ms);
+}
+
+let pendingAction = null;
+
+function showReqModal() {
+  const missing = [...document.querySelectorAll('textarea.fb.req-empty')].length;
+  document.getElementById('req-modal-msg').textContent =
+    missing + ' required field' + (missing !== 1 ? 's are' : ' is') +
+    ' empty (highlighted in red). Do you still want to save?';
+  document.getElementById('req-modal').style.display = 'flex';
+}
+
+function saveData() {
+  if (!validateAll()) { pendingAction = 'browser'; showReqModal(); return; }
+  doSave();
+}
+function doSave() {
+  localStorage.setItem('s7data', JSON.stringify(collectData()));
+  setStat('✓ Saved ' + new Date().toLocaleTimeString(), 3000);
+}
+function autoSave() { localStorage.setItem('s7data', JSON.stringify(collectData())); }
+
+function forceSave() {
+  document.getElementById('req-modal').style.display = 'none';
+  if (pendingAction === 'export') { pendingAction = null; showExportModal(); }
+  else { pendingAction = null; doSave(); }
+}
+
+function clearAll() {
+  if (!confirm('Clear all entered data?')) return;
+  document.querySelectorAll('textarea.fb').forEach(el => {
+    el.value = ''; el.style.height = ''; el.classList.remove('req-empty');
+  });
+  localStorage.removeItem('s7data');
+  setStat('Cleared', 2000);
+}
+
+function fillSample() {
+  document.querySelectorAll('textarea.fb').forEach(el => {
+    if (el.placeholder) { el.value = el.placeholder; autoResize(el); el.classList.remove('req-empty'); }
+  });
+  autoSave();
+}
+
+function openExport() {
+  if (!validateAll()) { pendingAction = 'export'; showReqModal(); return; }
+  showExportModal();
+}
+function showExportModal() {
+  document.getElementById('exp-fname').value = 'section7_data_' + new Date().toISOString().slice(0,10);
+  document.getElementById('exp-modal').style.display = 'flex';
+  document.getElementById('exp-fname').focus();
+}
+function closeExport() { document.getElementById('exp-modal').style.display = 'none'; }
+function doExport() {
+  const data = collectData();
+  const fmt  = document.querySelector('input[name="efmt"]:checked').value;
+  const name = document.getElementById('exp-fname').value.trim() || 'section7_data';
+  let content, mime, ext;
+  if (fmt === 'json') { content = JSON.stringify(data, null, 2); mime = 'application/json'; ext = '.json'; }
+  else if (fmt === 'csv') {
+    const rows = [['field_id','value']];
+    Object.entries(data).forEach(([k,v]) => rows.push([k, '"' + v.replace(/"/g,'""') + '"']));
+    content = rows.map(r => r.join(',')).join('\n'); mime = 'text/csv'; ext = '.csv';
+  } else {
+    content = Object.entries(data).map(([k,v]) => k + ':\n' + v).join('\n\n'); mime = 'text/plain'; ext = '.txt';
+  }
+  const a = document.createElement('a');
+  a.href = 'data:' + mime + ';charset=utf-8,' + encodeURIComponent(content);
+  a.download = name + ext;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  closeExport();
+  setStat('⬇ Downloaded ' + name + ext, 4000);
+}
+document.getElementById('exp-modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('exp-modal')) closeExport();
+});
+
+function openImport() { document.getElementById('imp-input').value = ''; document.getElementById('imp-input').click(); }
+function doImport(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try { applyData(JSON.parse(ev.target.result)); autoSave(); setStat('⬆ Loaded from ' + file.name, 4000); }
+    catch(err) { alert('Could not read file — please use a JSON file exported from this form.'); }
+  };
+  reader.readAsText(file);
+}
+
+const saved = localStorage.getItem('s7data');
+if (saved) { try { applyData(JSON.parse(saved)); } catch(e) {} }
+</script>
+</body>
+</html>

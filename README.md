@@ -12,7 +12,7 @@
 
 2026-08-25 Updated mapping, examples and narrative structure for section 06
 
-
+2026-08-26 Updated mapping, examples and narrative structure for section 07
 
 ## Files
 
@@ -63,4 +63,13 @@ This should list the files currently in this repository and their purpose.  This
 | MedicinalProductDefinition-medProd06.json                 | json for the intervention product (this is not working correctly due to FHIR R5 and R6 differences) |
 | inst - Intervention table.fsh                             | FSH source for one row intervention table for section 6      |
 | ActivityDefinition-intervention-table.json                | json for intervention table                                  |
+| Section 7.docx                                            | Sample Section 7 in word format                              |
+| section_7_data_entry.html                                 | Sample Section 7 data entry app- operation as before         |
+| inst - ResearchStudy Composition Section 07.fsh           | FSH source for example 7 wrapper                             |
+| ResearchStudy-ResearchStudy-Composition-M11Section07.json | JSON produced from example 7 wrapper                         |
+| inst Composition Section 07.fsh                           | FSH source for example 7 composition                         |
+| Composition-Narrative-Composition-M11Section07.json       | JSON produced from example 7 composition                     |
+|                                                           |                                                              |
+|                                                           |                                                              |
+|                                                           |                                                              |
 |                                                           |                                                              |
