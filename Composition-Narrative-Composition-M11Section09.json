@@ -1,0 +1,351 @@
+{
+  "resourceType": "Composition",
+  "id": "Narrative-Composition-M11Section09",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-research-study-narratives"
+    ]
+  },
+  "author": [
+    {
+      "reference": "Organization/Narrative-Organization"
+    }
+  ],
+  "section": [
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum \\\"lorem ipsum\\\" incipiunt, sed ita translatae non sunt textus laetus.</p></div>"
+      },
+      "title": "Section 9.1.1",
+      "code": {
+        "coding": [
+          {
+            "code": "C218610",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "ICH M11 Protocol Section 9.1.1 Definitions of Adverse Events"
+          }
+        ]
+      }
+    },
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum \\\"lorem ipsum\\\" incipiunt, sed ita translatae non sunt textus laetus.</p></div>"
+      },
+      "title": "Section 9.1.2",
+      "code": {
+        "coding": [
+          {
+            "code": "C218611",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "ICH M11 Protocol Section 9.1.2 Definitions of Serious Adverse Events"
+          }
+        ]
+      }
+    },
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum \\\"lorem ipsum\\\" incipiunt, sed ita translatae non sunt textus laetus.</p></div>"
+      },
+      "title": "Section 9.1.3",
+      "code": {
+        "coding": [
+          {
+            "code": "C218612",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "ICH M11 Protocol Section 9.1.3 Definitions of Product Complaints"
+          }
+        ]
+      }
+    },
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum \\\"lorem ipsum\\\" incipiunt, sed ita translatae non sunt textus laetus.</p></div>"
+      },
+      "title": "Section 9.1.3.1",
+      "code": {
+        "coding": [
+          {
+            "code": "C218613",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "ICH M11 Protocol Section 9.1.3.1 Definitions of Medical Device Product Complaints"
+          }
+        ]
+      }
+    },
+    {
+      "entry": [
+        {
+          "reference": "Basic/reporting-table-01"
+        },
+        {
+          "reference": "Basic/reporting-table-02"
+        }
+      ],
+      "title": "Section 9.2",
+      "code": {
+        "coding": [
+          {
+            "code": "C218614",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "ICH M11 Protocol Section 9.2 Timing and Procedures for Collection and Reporting"
+          }
+        ]
+      }
+    },
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum \\\"lorem ipsum\\\" incipiunt, sed ita translatae non sunt textus laetus.</p></div>"
+      },
+      "title": "Section 9.2.1",
+      "code": {
+        "coding": [
+          {
+            "code": "C218615",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "ICH M11 Protocol Section 9.2.1 Timing"
+          }
+        ]
+      }
+    },
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum \\\"lorem ipsum\\\" incipiunt, sed ita translatae non sunt textus laetus.</p></div>"
+      },
+      "title": "Section 9.2.2.1",
+      "code": {
+        "coding": [
+          {
+            "code": "013",
+            "system": "https://HL7Vulcan.org/UDP/Terminology",
+            "display": "ICH M11 Protocol Section 9.2.2.1 Collection Procedures: Identification"
+          }
+        ]
+      }
+    },
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum \\\"lorem ipsum\\\" incipiunt, sed ita translatae non sunt textus laetus.</p></div>"
+      },
+      "title": "Section 9.2.2.2",
+      "code": {
+        "coding": [
+          {
+            "code": "014",
+            "system": "https://HL7Vulcan.org/UDP/Terminology",
+            "display": "ICH M11 Protocol Section 9.2.2.2 Collection Procedures: Severity"
+          }
+        ]
+      }
+    },
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum \\\"lorem ipsum\\\" incipiunt, sed ita translatae non sunt textus laetus.</p></div>"
+      },
+      "title": "Section 9.2.2.3",
+      "code": {
+        "coding": [
+          {
+            "code": "015",
+            "system": "https://HL7Vulcan.org/UDP/Terminology",
+            "display": "ICH M11 Protocol Section 9.2.2.3 Collection Procedures: Causality"
+          }
+        ]
+      }
+    },
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum \\\"lorem ipsum\\\" incipiunt, sed ita translatae non sunt textus laetus.</p></div>"
+      },
+      "title": "Section 9.2.2.4",
+      "code": {
+        "coding": [
+          {
+            "code": "016",
+            "system": "https://HL7Vulcan.org/UDP/Terminology",
+            "display": "ICH M11 Protocol Section 9.2.2.4 Collection Procedures: Recording"
+          }
+        ]
+      }
+    },
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum \\\"lorem ipsum\\\" incipiunt, sed ita translatae non sunt textus laetus.</p></div>"
+      },
+      "title": "Section 9.2.2.5",
+      "code": {
+        "coding": [
+          {
+            "code": "$UDP_Term#017",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "ICH M11 Protocol Section 9.2.2.5 Collection Procedures: Follow-up"
+          }
+        ]
+      }
+    },
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum \\\"lorem ipsum\\\" incipiunt, sed ita translatae non sunt textus laetus.</p></div>"
+      },
+      "title": "Section 9.2.3",
+      "code": {
+        "coding": [
+          {
+            "code": "C218617",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "ICH M11 Protocol Section 9.2.3 Reporting"
+          }
+        ]
+      }
+    },
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum \\\"lorem ipsum\\\" incipiunt, sed ita translatae non sunt textus laetus.</p></div>"
+      },
+      "title": "Section 9.2.3.1",
+      "code": {
+        "coding": [
+          {
+            "code": "C218618",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "ICH M11 Protocol Section 9.2.3.1 Regulatory Reporting Requirements"
+          }
+        ]
+      }
+    },
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum \\\"lorem ipsum\\\" incipiunt, sed ita translatae non sunt textus laetus.</p></div>"
+      },
+      "title": "Section 9.2.4",
+      "code": {
+        "coding": [
+          {
+            "code": "C218619",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "ICH M11 Protocol Section 9.2.4 Adverse Events of Special Interest"
+          }
+        ]
+      }
+    },
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum \\\"lorem ipsum\\\" incipiunt, sed ita translatae non sunt textus laetus.</p></div>"
+      },
+      "title": "Section 9.2.5",
+      "code": {
+        "coding": [
+          {
+            "code": "C218620",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "ICH M11 Protocol Section 9.2.5 Disease-related Events or Outcomes Not Qualifying as AEs or SAEs"
+          }
+        ]
+      }
+    },
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum \\\"lorem ipsum\\\" incipiunt, sed ita translatae non sunt textus laetus.</p></div>"
+      },
+      "title": "Section 9.3.1",
+      "code": {
+        "coding": [
+          {
+            "code": "C218622",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "ICH M11 Protocol Section 9.3.1 Participants Who Become Pregnant During the Trial"
+          }
+        ]
+      }
+    },
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum \\\"lorem ipsum\\\" incipiunt, sed ita translatae non sunt textus laetus.</p></div>"
+      },
+      "title": "Section 9.3.2",
+      "code": {
+        "coding": [
+          {
+            "code": "C218623",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "ICH M11 Protocol Section 9.3.2 Participants Whose Partners Become Pregnant During the Trial"
+          }
+        ]
+      }
+    },
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum \\\"lorem ipsum\\\" incipiunt, sed ita translatae non sunt textus laetus.</p></div>"
+      },
+      "title": "Section 9.4",
+      "code": {
+        "coding": [
+          {
+            "code": "C218624",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "ICH M11 Protocol Section 9.4 Special Safety Situations"
+          }
+        ]
+      }
+    },
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum \\\"lorem ipsum\\\" incipiunt, sed ita translatae non sunt textus laetus.</p></div>"
+      },
+      "title": "Section xx",
+      "code": {
+        "coding": [
+          {
+            "code": "xxx",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "ICH M11 Protocol Section xx"
+          }
+        ]
+      }
+    },
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum \\\"lorem ipsum\\\" incipiunt, sed ita translatae non sunt textus laetus.</p></div>"
+      },
+      "title": "Section xx",
+      "code": {
+        "coding": [
+          {
+            "code": "xxx",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "ICH M11 Protocol Section xx"
+          }
+        ]
+      }
+    }
+  ],
+  "status": "final",
+  "type": {
+    "coding": [
+      {
+        "code": "C207508",
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl"
+      }
+    ]
+  },
+  "date": "2025-06-30T12:46:00Z",
+  "title": "Example Narrative with Section per Section - (this is the Composition Title}"
+}

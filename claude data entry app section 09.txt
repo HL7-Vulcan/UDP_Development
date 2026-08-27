@@ -1,0 +1,25 @@
+I want a data entry app.  It will have a single page and the layout of the page must match the appearance of a MS Word docx file I have.  
+The fixed text is all in black and the data entry fields all have a grey background.
+Level 4 headings are numbered in some cases and not in others - this pattern should be preserved.
+I have sample data in the fields in purple text. 
+The first word in the sample data should become a suffix to the name of the data entry field following the pattern field_9_01_X, field_9_02_X etc where X is replaced by the appropriate suffix.
+The second word in the sample data is either "required" or "optional" or "conditional".  Where it is "required" the field must have content before data can be saved.
+
+
+The first two words of the sample data should be removed from the sample displayed in the form.
+
+There are boxes in the document with Green text on a Green background.  These should be replaced with buttons.  Where the text says "Add Row" clicking the button should add a row to the bottom of the  following table.  
+There is another button to the left of the add row button labeled "Pop-out".  When this button is clicked show the table including the add row button in a window that is full screen width. 
+
+When a user enters data it should be green not purple.
+
+Provide a button to clear all the data entry fields
+Provide a button to save the data to a local file of my choosing in one of JSON, CSV or Plain Text
+Provide a button to reload data that has been saved
+
+When saving data to browser or file if any required fields are missing provide a dialog box asking if user is sure they want to save and only save if they say yes
+
+
+--------------------------------------
+
+

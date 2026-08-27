@@ -1,0 +1,64 @@
+{
+  "resourceType": "Basic",
+  "id": "reporting-table-02",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-reporting-table"
+    ]
+  },
+  "extension": [
+    {
+      "extension": [
+        {
+          "url": "eventType",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C17649",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "Other"
+              }
+            ]
+          }
+        },
+        {
+          "url": "otherEventType",
+          "valueString": "Near miss"
+        },
+        {
+          "url": "situationalScope",
+          "valueString": "power cut"
+        },
+        {
+          "url": "reportablePeriodStart",
+          "valueDate": "2024-01-05"
+        },
+        {
+          "url": "reportablePeriodEnd",
+          "valueDate": "2024-01-10"
+        },
+        {
+          "url": "reportingTiming",
+          "valueString": "30 days"
+        },
+        {
+          "url": "reportingMethod",
+          "valueString": "eMail"
+        },
+        {
+          "url": "backupReportingMethod",
+          "valueString": "letter"
+        }
+      ],
+      "url": "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-reporting"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "code": "adminact",
+        "system": "http://hl7.org/fhir/ValueSet/basic-resource-type"
+      }
+    ]
+  }
+}

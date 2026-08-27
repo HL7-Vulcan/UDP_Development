@@ -1,0 +1,72 @@
+{
+  "resourceType": "Basic",
+  "id": "reporting-table-01",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-reporting-table"
+    ]
+  },
+  "extension": [
+    {
+      "extension": [
+        {
+          "url": "eventType",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C41331",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "Adverse Event"
+              }
+            ]
+          }
+        },
+        {
+          "url": "eventType",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C41335",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "Serious Adverse Event"
+              }
+            ]
+          }
+        },
+        {
+          "url": "situationalScope",
+          "valueString": "Hic textus tantummodo"
+        },
+        {
+          "url": "reportablePeriodStart",
+          "valueDate": "2024-01-05"
+        },
+        {
+          "url": "reportablePeriodEnd",
+          "valueDate": "2024-01-10"
+        },
+        {
+          "url": "reportingTiming",
+          "valueString": "5 days"
+        },
+        {
+          "url": "reportingMethod",
+          "valueString": "eMail"
+        },
+        {
+          "url": "backupReportingMethod",
+          "valueString": "letter"
+        }
+      ],
+      "url": "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-reporting"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "code": "adminact",
+        "system": "http://hl7.org/fhir/ValueSet/basic-resource-type"
+      }
+    ]
+  }
+}
