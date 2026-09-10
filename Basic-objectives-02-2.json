@@ -1,0 +1,72 @@
+{
+  "resourceType": "Basic",
+  "id": "objectives-02-2",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-objective-table"
+    ]
+  },
+  "extension": [
+    {
+      "extension": [
+        {
+          "url": "section",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C218532",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "ICH M11 Protocol Section 3.3.1 Exploratory Objective"
+              }
+            ]
+          }
+        },
+        {
+          "extension": [
+            {
+              "url": "population",
+              "valueString": "This is the population"
+            },
+            {
+              "url": "treatment",
+              "valueReference": {
+                "reference": "Extension/inst-usdm-estimand-treatment-01"
+              }
+            },
+            {
+              "url": "endpoint",
+              "valueString": "This is the endpoint"
+            },
+            {
+              "url": "summary",
+              "valueString": "This is the summary"
+            }
+          ],
+          "url": "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-estimands"
+        },
+        {
+          "extension": [
+            {
+              "url": "event",
+              "valueString": "This is event 20"
+            },
+            {
+              "url": "strategy",
+              "valueString": "This is strategy 20"
+            }
+          ],
+          "url": "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-intercurrent-events"
+        }
+      ],
+      "url": "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-objective"
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "code": "adminact",
+        "system": "http://hl7.org/fhir/ValueSet/basic-resource-type"
+      }
+    ]
+  }
+}

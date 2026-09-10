@@ -1,0 +1,92 @@
+{
+  "resourceType": "Composition",
+  "id": "Narrative-Composition-M11Section01",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-research-study-narratives"
+    ]
+  },
+  "author": [
+    {
+      "reference": "Organization/Narrative-Organization"
+    }
+  ],
+  "section": [
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>The primary objective of this study is to see if Inhaled Exoticillin achieves similar or better results compared to intramuscular Exoticillin when treating Bronchtis in Japanese Patients who also have Iatrogenic Diabetes Mellitus. The seconday objective is to evaluate the cost differences in treatment.</p><p>Evaluation will be by recording the average days to recovery, the total combined cost of medication and cost of hospital stay.</p></div>"
+      },
+      "title": "Section 1.1.1",
+      "code": {
+        "coding": [
+          {
+            "code": "C218516",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "ICH M11 Protocol Section 1.1.1 Primary and Secondary Objectives and Estimands"
+          }
+        ]
+      }
+    },
+    {
+      "entry": [
+        {
+          "reference": "ResearchStudy/design-01"
+        }
+      ],
+      "title": "Section 1.1.2",
+      "code": {
+        "coding": [
+          {
+            "code": "C218517",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "ICH M11 Protocol Section 1.1.2 Overall Design"
+          }
+        ]
+      }
+    },
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum \\\"lorem ipsum\\\" incipiunt, sed ita translatae non sunt textus laetus.</p></div>"
+      },
+      "title": "Section 1.2",
+      "code": {
+        "coding": [
+          {
+            "code": "C218518",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "ICH M11 Protocol Section 1.2 Trial Schema"
+          }
+        ]
+      }
+    },
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum \\\"lorem ipsum\\\" incipiunt, sed ita translatae non sunt textus laetus.</p></div>"
+      },
+      "title": "Section 3.2.1",
+      "code": {
+        "coding": [
+          {
+            "code": "C218519",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "ICH M11 Protocol Section 1.3 Schedule of Activities"
+          }
+        ]
+      }
+    }
+  ],
+  "status": "final",
+  "type": {
+    "coding": [
+      {
+        "code": "C207508",
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl"
+      }
+    ]
+  },
+  "date": "2025-06-30T12:46:00Z",
+  "title": "Example Narrative with Section per Section - (this is the Composition Title}"
+}

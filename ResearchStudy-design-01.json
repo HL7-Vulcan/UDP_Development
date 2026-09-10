@@ -1,0 +1,313 @@
+{
+  "resourceType": "ResearchStudy",
+  "id": "design-01",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-design-table"
+    ]
+  },
+  "focus": [
+    {
+      "reference": {
+        "reference": "MedicinalProductDefinition/Exemplar-MedicinalProduct"
+      }
+    }
+  ],
+  "extension": [
+    {
+      "extension": [
+        {
+          "url": "interventionModel",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C82639",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "Parallel Group"
+              }
+            ]
+          }
+        },
+        {
+          "url": "populationType",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C218503",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "With Disease"
+              }
+            ]
+          }
+        },
+        {
+          "url": "controlType",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C218505",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "Different Dose or Regimen"
+              }
+            ]
+          }
+        },
+        {
+          "url": "comparator",
+          "valueReference": {
+            "reference": "MedicinalProductDefinition/Exemplar-ComparatorProduct"
+          }
+        },
+        {
+          "url": "minimumAge",
+          "valueQuantity": {
+            "value": 18,
+            "code": "C29848",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "unit": "Years"
+          }
+        },
+        {
+          "url": "maximumAge",
+          "valueQuantity": {
+            "value": 55,
+            "code": "C29848",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "unit": "Years"
+          }
+        },
+        {
+          "url": "interventionAssignmentMethod",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C25196",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "Randomisation"
+              }
+            ]
+          }
+        },
+        {
+          "valueCodeableConcept": {
+            "text": "block randomisation"
+          },
+          "url": "randomisationType"
+        },
+        {
+          "url": "otherInterventionAssignmentMethod",
+          "valueString": ""
+        },
+        {
+          "url": "stratificationIndicator",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C49488",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "Yes"
+              }
+            ]
+          }
+        },
+        {
+          "url": "siteDistribution",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C217005",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "Multicentre"
+              }
+            ]
+          }
+        },
+        {
+          "url": "siteGeographicScope",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C217007",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "Multiple Countries "
+              }
+            ]
+          }
+        },
+        {
+          "url": "masterProtocolIndicator",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C49487",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "No"
+              }
+            ]
+          }
+        },
+        {
+          "url": "drug-DeviceCombinationProductIndicator",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C49488",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "Yes"
+              }
+            ]
+          }
+        },
+        {
+          "url": "adaptiveTrialDesignIndicator",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C49487",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "No"
+              }
+            ]
+          }
+        },
+        {
+          "url": "numberOfArms",
+          "valueInteger": 2
+        },
+        {
+          "url": "trialBlindSchema",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C187674",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "Observer Blind"
+              }
+            ]
+          }
+        },
+        {
+          "url": "blindedRoles",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C142710",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "Participant"
+              }
+            ]
+          }
+        },
+        {
+          "url": "blindedRoles",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C17445",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "Care Provider "
+              }
+            ]
+          }
+        },
+        {
+          "url": "targetOrMaximum",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "T",
+                "system": "https://HL7Vulcan.org/UDP/target",
+                "display": "Target"
+              }
+            ]
+          }
+        },
+        {
+          "url": "numberOfParticipants",
+          "valueInteger": 200
+        },
+        {
+          "url": "alternateDescriptionOfPlannedDurationOfTrialIntervention",
+          "valueString": "Will depend on response to treatment"
+        },
+        {
+          "url": "totalPlannedDurationOfTrialParticipation",
+          "valueQuantity": {
+            "value": 3,
+            "code": "C29846",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "unit": "Months"
+          }
+        },
+        {
+          "url": "independentCommittees",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C142578",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "Independent Data Monitoring Committee"
+              }
+            ]
+          }
+        },
+        {
+          "url": "independentCommittees",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "code": "C17649",
+                "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+                "display": "Other"
+              }
+            ]
+          }
+        },
+        {
+          "url": "otherCommittees",
+          "valueString": "Exemplar Monitoring Board"
+        },
+        {
+          "url": "populationDiagnosisOrCondition"
+        },
+        {
+          "url": "unitsOfMinimumAge"
+        },
+        {
+          "url": "unitsOfMaximumAge"
+        },
+        {
+          "url": "totalPlannedDurationOfTrialIntervention"
+        },
+        {
+          "url": "alternateDescriptionOfPlannedDurationOfTrialParticipation"
+        },
+        {
+          "url": "additionalDescriptionofDuration"
+        }
+      ],
+      "url": "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-protocol-design"
+    }
+  ],
+  "condition": [
+    {
+      "coding": [
+        {
+          "code": "32398004",
+          "system": "http://snomed.info/sct",
+          "display": "Bronchitis (disorder)"
+        }
+      ]
+    },
+    {
+      "coding": [
+        {
+          "code": "1137328006",
+          "system": "http://snomed.info/sct",
+          "display": "Iatrogenic hypoglycaemia"
+        }
+      ]
+    }
+  ],
+  "status": "active"
+}

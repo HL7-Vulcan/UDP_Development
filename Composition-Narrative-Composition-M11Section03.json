@@ -1,0 +1,108 @@
+{
+  "resourceType": "Composition",
+  "id": "Narrative-Composition-M11Section03",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-research-study-narratives"
+    ]
+  },
+  "author": [
+    {
+      "reference": "Organization/Narrative-Organization"
+    }
+  ],
+  "section": [
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum \\\"lorem ipsum\\\" incipiunt, sed ita translatae non sunt textus laetus.</p></div>"
+      },
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-composition-order",
+          "valueInteger": 1
+        }
+      ],
+      "entry": [
+        {
+          "reference": "Basic/objectives-01"
+        }
+      ],
+      "title": "Section 3.1.1",
+      "code": {
+        "coding": [
+          {
+            "code": "C218528",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "ICH M11 Protocol Section 3.1.1 Primary Objective"
+          }
+        ]
+      }
+    },
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum \\\"lorem ipsum\\\" incipiunt, sed ita translatae non sunt textus laetus.</p></div>"
+      },
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-composition-order",
+          "valueInteger": 1
+        }
+      ],
+      "entry": [
+        {
+          "reference": "Basic/objectives-02-1"
+        }
+      ],
+      "title": "Section 3.2.1",
+      "code": {
+        "coding": [
+          {
+            "code": "C218530",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "ICH M11 Protocol Section 3.2.1 Secondary Objective"
+          }
+        ]
+      }
+    },
+    {
+      "text": {
+        "status": "additional",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\" xml:lang=\"en\" lang=\"en\"><p>Hic textus tantummodo locum tenens est. Nullum verum sensum habet praeter spatium in pagina vel velo implere. Utile tamen est ad rem illustrandam. Huiusmodi ineptiae plerumque cum \\\"lorem ipsum\\\" incipiunt, sed ita translatae non sunt textus laetus.</p></div>"
+      },
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/clinical-study-protocol/StructureDefinition/m11-composition-order",
+          "valueInteger": 2
+        }
+      ],
+      "entry": [
+        {
+          "reference": "Basic/objectives-02-2"
+        }
+      ],
+      "title": "Section 3.2.1",
+      "code": {
+        "coding": [
+          {
+            "code": "C218530",
+            "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl",
+            "display": "ICH M11 Protocol Section 3.2.1 Secondary Objective"
+          }
+        ]
+      }
+    }
+  ],
+  "status": "final",
+  "type": {
+    "coding": [
+      {
+        "code": "C207508",
+        "system": "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl"
+      }
+    ]
+  },
+  "date": "2025-06-30T12:46:00Z",
+  "title": "Example Narrative with Section per Section - (this is the Composition Title}"
+}
